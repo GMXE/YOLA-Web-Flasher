@@ -4,7 +4,7 @@ Browser-based firmware updater for **YOLA** and **YOLA Voice**. No installation 
 
 ## Use online
 
-Open **https://gmxe.github.io/YOLA-Web-Flasher/**
+Open the hosted page in desktop Chrome or Edge over HTTPS. To self-host, publish `dist/index.html` (a single self-contained file) to any HTTPS static host.
 
 1. Pick a device at the top: **YOLA** or **YOLA Voice**.
 2. **YOLA** — choose a `.uf2` firmware file and click **Start update**. A running device is restarted into update mode automatically; the first update asks for the serial port and the boot device once.

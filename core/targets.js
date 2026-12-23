@@ -113,11 +113,11 @@ GMXE_TARGETS.controller = {
     maxFileSize: 16 * 1024 * 1024,
     diskInfoFile: 'INFO_UF2.TXT',
     diskTargetName: 'YOLA_UPDATE.UF2',
-    autoWaitMs: 12000,
+    autoWaitMs: 3000,
     autoPollMs: 250
 };
 
-GMXE_TARGETS.VERSION = '0.1.0';
+GMXE_TARGETS.VERSION = '0.1.1';
 
 // 仅桌面预加载脚本提供此标记，单文件网页构建也排除此区段。
 // BEGIN DESKTOP

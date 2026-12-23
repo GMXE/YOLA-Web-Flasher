@@ -35,15 +35,15 @@
             ctrlTitle: '更新 YOLA 固件',
             ctrlSubtitle: '选好固件，点击「开始更新」。',
             ctrlTip1: '只连接一台 YOLA 设备，关掉串口监视器和调试页面。',
-            ctrlTip2: '第一次更新会弹出两次设备选择；以后再更新会自动完成。',
+            ctrlTip2: '第一次更新会弹出两次设备选择；同一台设备以后再更新会自动完成，换一块板子需要重新选择一次。',
             ctrlTip3: '设备屏幕变黑是正常现象。',
             ctrlTip4: '更新过程中不要拔掉 USB 线。',
             ctrlChooseBtn: '选择固件…',
             ctrlFileNone: '尚未选择固件',
             ctrlFileInvalid: '固件无效',
             ctrlTroubleSummary: '遇到问题？点这里看办法',
-            ctrlTroubleBlackText: '设备插上后屏幕就是黑的？说明它已经在等待更新，可以跳过第一次选择。',
-            ctrlHelpBlack: '设备屏幕是黑的',
+            ctrlTroubleBlackText: '新板或设备已黑屏 / 出现更新磁盘？点「开始更新」旁边的「出厂 / 新板烧入」，直接选择 USB 设备烧入。',
+            ctrlHelpBlack: '出厂 / 新板烧入',
             ctrlHelpReset: '重新开始',
             ctrlTroubleStartAgain: '如果列表里还是没有设备：先拔掉 USB，按住设备上的 BOOTSEL 小按钮不放，再插上 USB，等屏幕变黑后松手，然后重新点「开始更新」。',
             ctrlTroubleDisk: '一直找不到 USB 设备？电脑桌面可能出现一个 YOLA 更新磁盘。可以改用这个磁盘写入：',
@@ -53,12 +53,12 @@
             ctrlTroubleNote: 'Windows 首次使用如无法识别设备，请安装 WinUSB 驱动（Zadig）。如果浏览器拦截页面，请用 HTTPS 或 localhost 打开。',
 
             ctrlNeedFile: '请先选择 YOLA 固件。',
-            ctrlReady: '连接设备后，点击「开始更新」。',
-            ctrlNoSerial: '当前浏览器不支持串口授权，请用 Chrome / Edge 打开；也可以点击下方「设备屏幕是黑的」跳过串口步骤。',
+            ctrlReady: '连接设备后，点击「开始更新」。新板或设备已黑屏 / 出现磁盘时，请点旁边的「出厂 / 新板烧入」。',
+            ctrlNoSerial: '当前浏览器不支持串口授权，请用 Chrome / Edge 打开；新板或设备已黑屏 / 出现磁盘时请点「出厂 / 新板烧入」。',
             ctrlSerialPick: '请在弹窗里选择你的 YOLA 设备，然后点「连接」。',
             ctrlSerialConnecting: '正在连接设备…',
-            ctrlSerialCancelled: '已取消选择。准备好后再点一次。',
-            ctrlSerialFail: '连接设备失败。请检查 USB 线并关闭其他串口工具。如果设备屏幕已经是黑的，请点下面的「设备屏幕是黑的」。',
+            ctrlSerialCancelled: '已取消选择。如果是新板或设备已黑屏 / 出现磁盘，请点「出厂 / 新板烧入」；否则再点一次「开始更新」。',
+            ctrlSerialFail: '连接设备失败。请检查 USB 线并关闭其他串口工具。如果是新板或设备已黑屏 / 出现磁盘，请点「出厂 / 新板烧入」。',
             ctrlNeedPick: '设备正在重启，屏幕变黑是正常的。请点击「继续烧入…」，在弹窗里选择 YOLA 启动设备。',
             ctrlAutoWaiting: '设备正在重启，屏幕变黑是正常过程。正在等它重新出现并自动继续更新，请勿拔线…',
             ctrlAutoMultiple: '发现不止一台等待更新的设备。请点击「继续烧入…」，选中正确的 YOLA 设备。',
@@ -206,15 +206,15 @@
             ctrlTitle: 'Update YOLA Firmware',
             ctrlSubtitle: 'Choose firmware, then click “Start update”.',
             ctrlTip1: 'Connect only one YOLA device and close serial monitors or debug pages.',
-            ctrlTip2: 'The first update asks you to pick a device twice. Later updates run automatically.',
+            ctrlTip2: 'The first update asks you to pick a device twice. Later updates of the same device run automatically; another board asks once again.',
             ctrlTip3: 'A black device screen is normal.',
             ctrlTip4: 'Do not unplug the USB cable during the update.',
             ctrlChooseBtn: 'Choose firmware…',
             ctrlFileNone: 'No firmware chosen',
             ctrlFileInvalid: 'Invalid firmware',
             ctrlTroubleSummary: 'Trouble connecting or updating?',
-            ctrlTroubleBlackText: 'Device screen already black? It is already waiting to be updated, so you can skip the first pick.',
-            ctrlHelpBlack: 'Device screen is black',
+            ctrlTroubleBlackText: 'New board, or device stuck with a black screen / update disk? Click “Factory / new board” next to Start update to pick the USB update device directly.',
+            ctrlHelpBlack: 'Factory / new board',
             ctrlHelpReset: 'Start over',
             ctrlTroubleStartAgain: 'If a device still does not appear: unplug USB, hold the small BOOTSEL button, plug USB back in, release it after the screen turns black, then click “Start update” again.',
             ctrlTroubleDisk: 'Still cannot find a USB device? The computer may show a YOLA update disk. You can write the firmware through that disk instead:',
@@ -224,12 +224,12 @@
             ctrlTroubleNote: 'On Windows, if the device is not recognized, install the WinUSB driver (Zadig). If the browser blocks the page, open it over HTTPS or localhost.',
 
             ctrlNeedFile: 'Choose YOLA firmware first.',
-            ctrlReady: 'Connect the device, then click “Start update”.',
-            ctrlNoSerial: 'This browser does not support serial permission. Use Chrome or Edge, or click “Device screen is black” below to skip the serial step.',
+            ctrlReady: 'Connect the device, then click “Start update”. For a new board or a device with a black screen / update disk, click “Factory / new board” next to it.',
+            ctrlNoSerial: 'This browser does not support serial permission. Use Chrome or Edge, or click “Factory / new board” for a new board or a device with a black screen / update disk.',
             ctrlSerialPick: 'Pick your YOLA device in the pop-up, then click “Connect”.',
             ctrlSerialConnecting: 'Connecting to the device…',
-            ctrlSerialCancelled: 'Selection cancelled. Click again when ready.',
-            ctrlSerialFail: 'Could not connect to the device. Check the USB cable and close other serial tools. If the device screen is already black, click “Device screen is black” below.',
+            ctrlSerialCancelled: 'Selection cancelled. For a new board or a device with a black screen / update disk, click “Factory / new board”; otherwise click “Start update” again.',
+            ctrlSerialFail: 'Could not connect to the device. Check the USB cable and close other serial tools. For a new board or a device with a black screen / update disk, click “Factory / new board”.',
             ctrlNeedPick: 'The device is restarting — a black screen is normal. Click “Continue update…” and pick the YOLA boot device in the pop-up.',
             ctrlAutoWaiting: 'The device is restarting. A black screen is normal. Waiting for it to come back and continuing automatically. Do not unplug the cable…',
             ctrlAutoMultiple: 'Found more than one device waiting to be updated. Click “Continue update…” and pick the right YOLA device.',
@@ -638,18 +638,18 @@
             });
         }
 
-        async function grantedSerialPort() {
-            if (!navigator.serial || !navigator.serial.getPorts) return null;
+        async function grantedSerialPorts() {
+            if (!navigator.serial || !navigator.serial.getPorts) return [];
             try {
                 var ports = await navigator.serial.getPorts();
-                return ports.find(function (port) {
+                return ports.filter(function (port) {
                     try {
                         var info = port.getInfo();
                         return info.usbVendorId === cfg.serialFilter.usbVendorId &&
                             info.usbProductId === cfg.serialFilter.usbProductId;
                     } catch (e) { return false; }
-                }) || null;
-            } catch (e) { return null; }
+                });
+            } catch (e) { return []; }
         }
 
         async function grantedBootDevices() {
@@ -673,35 +673,52 @@
             }
         }
 
-        async function resetDevice(grantedPort) {
-            var port = grantedPort;
+        async function openSerialReset(port) {
+            var opened = false;
             try {
-                if (!port) {
-                    setStatusKey('info', 'ctrlSerialPick');
-                    render();
-                    port = await navigator.serial.requestPort({ filters: [cfg.serialFilter] });
-                } else {
-                    setStatusKey('info', 'ctrlSerialConnecting');
-                    render();
+                await port.open({ baudRate: 1200 });
+                opened = true;
+            } finally {
+                if (opened) {
+                    try { await port.close(); } catch (e) { /* 忽略 */ }
                 }
-                var opened = false;
-                state.phase = 'boot';
+            }
+        }
+
+        async function resetDevice(rememberedPort) {
+            if (rememberedPort) {
+                setStatusKey('info', 'ctrlSerialConnecting');
+                render();
                 try {
-                    await port.open({ baudRate: 1200 });
-                    opened = true;
-                } finally {
-                    if (opened) {
-                        try { await port.close(); } catch (e) { /* 忽略 */ }
-                    }
+                    await openSerialReset(rememberedPort);
+                    state.phase = 'boot';
+                    return true;
+                } catch (e) {
+                    /* 旧授权可能属于已拔掉或另一块板子，回退到重新选择 */
                 }
-                return true;
+            }
+            var port;
+            try {
+                setStatusKey('info', 'ctrlSerialPick');
+                render();
+                port = await navigator.serial.requestPort({ filters: [cfg.serialFilter] });
             } catch (e) {
                 state.phase = 'ready';
-                if (!grantedPort && e && e.name === 'NotFoundError') {
+                if (e && e.name === 'NotFoundError') {
                     setStatusKey('warn', 'ctrlSerialCancelled');
                 } else {
                     setStatusKey('err', 'ctrlSerialFail');
                 }
+                render();
+                return false;
+            }
+            try {
+                await openSerialReset(port);
+                state.phase = 'boot';
+                return true;
+            } catch (e) {
+                state.phase = 'ready';
+                setStatusKey('err', 'ctrlSerialFail');
                 render();
                 return false;
             }
@@ -749,13 +766,7 @@
         }
 
         async function continueBootFlow() {
-            var fw = state.firmware;
             var run = state.generation;
-            var boots = compatibleBootDevices(await grantedBootDevices(), fw.chip);
-            if (boots.length === 1) {
-                await flashWithDevice(boots[0], run);
-                return;
-            }
             var device;
             try {
                 setStatusKey('info', 'ctrlBootPick');
@@ -778,20 +789,26 @@
         async function startFlow() {
             var fw = state.firmware;
             var run = state.generation;
-            var grantedSerial = await grantedSerialPort();
+            var grantedSerials = await grantedSerialPorts();
             var boots = compatibleBootDevices(await grantedBootDevices(), fw.chip);
 
-            if (!grantedSerial && boots.length === 1) {
+            if (!grantedSerials.length && boots.length === 1) {
                 state.phase = 'boot';
                 await flashWithDevice(boots[0], run);
                 return;
             }
+            if (!grantedSerials.length && boots.length > 1) {
+                state.phase = 'boot';
+                setStatusKey('warn', 'ctrlAutoMultiple');
+                render();
+                return;
+            }
 
-            var resetOk = await resetDevice(grantedSerial);
+            var resetOk = await resetDevice(grantedSerials.length === 1 ? grantedSerials[0] : null);
             if (!resetOk || run !== state.generation) return;
 
             state.phase = 'boot';
-            if (hasBootGrantFlag()) {
+            if (hasBootGrantFlag() && boots.length === 0) {
                 setStatusKey('info', 'ctrlAutoWaiting');
                 render();
                 var result = await waitForGrantedBoot(fw.chip, run);
@@ -1050,14 +1067,22 @@
                 handleFile(file || null);
             });
             el.ctrlMainBtn.addEventListener('click', mainClick);
-            el.ctrlBlackBtn.addEventListener('click', function () {
+            el.ctrlBlackBtn.addEventListener('click', async function () {
                 if (state.busy || busyOwner || !state.firmware || !usbReady()) return;
+                state.busy = true;
+                busyOwner = 'controller';
                 state.generation++;
                 state.phase = 'boot';
                 state.showProgress = false;
                 state.progress = 0;
-                setStatusKey('info', 'ctrlBootDirect');
                 renderAll();
+                try {
+                    await continueBootFlow();
+                } finally {
+                    state.busy = false;
+                    if (busyOwner === 'controller') busyOwner = null;
+                    renderAll();
+                }
             });
             el.ctrlDiskBtn.addEventListener('click', function () {
                 if (state.busy || busyOwner || !state.firmware || !writableReady()) return;

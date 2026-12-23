@@ -387,7 +387,14 @@ button { -webkit-tap-highlight-color: transparent; }
 .ctrl-meta.ok { color: var(--state); }
 .ctrl-meta.err { color: var(--red); }
 
-.ctrl-actions { margin: 14px 0 0; }
+.ctrl-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 14px 0 0;
+}
 
 /* ---------- 通用按钮 ---------- */
 
@@ -418,6 +425,18 @@ button { -webkit-tap-highlight-color: transparent; }
 .btn.primary:hover:not(:disabled) {
     background: var(--accent-deep);
     border-color: var(--accent-deep);
+}
+
+.btn.secondary {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--muted);
+    box-shadow: none;
+}
+
+.btn.secondary:hover:not(:disabled) {
+    border-color: var(--line-3);
+    color: var(--ink-2);
 }
 
 .btn.ghost {

@@ -385,6 +385,9 @@ async function main() {
     check('重启未确认时标记已校验',
         rebootErr && rebootErr.verified === true && rebootErr.code === 'reboot.unconfirmed');
 
+    const { run: runUiTests } = require('./ui');
+    await runUiTests(check);
+
     console.log('\n' + (failed === 0 ? '全部通过 (' + total + ')' : failed + '/' + total + ' 失败'));
     process.exit(failed === 0 ? 0 : 1);
 }

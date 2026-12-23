@@ -27,7 +27,7 @@
                 <button type="button" class="lang-btn active" data-lang="zh">中</button>
                 <button type="button" class="lang-btn" data-lang="en">EN</button>
             </div>
-            <span class="proto-tag" id="appVersion">v0.1.0</span>
+            <span class="proto-tag" id="appVersion">v0.1.1</span>
         </div>
     </header>
 
@@ -77,6 +77,7 @@
 
                 <div class="ctrl-actions">
                     <button type="button" class="btn primary" id="ctrlMainBtn" disabled>开始更新</button>
+                    <button type="button" class="btn secondary" id="ctrlBlackBtn" data-i18n="ctrlHelpBlack" disabled>出厂 / 新板烧入</button>
                 </div>
 
                 <div class="progress-wrap" id="ctrlProgressWrap" hidden data-kind="info">
@@ -93,7 +94,6 @@
                     <summary data-i18n="ctrlTroubleSummary">遇到问题？点这里看办法</summary>
                     <p data-i18n="ctrlTroubleBlackText"></p>
                     <div class="trouble-actions">
-                        <button type="button" class="btn small" id="ctrlBlackBtn" data-i18n="ctrlHelpBlack">设备屏幕是黑的</button>
                         <button type="button" class="btn small" id="ctrlResetBtn" data-i18n="ctrlHelpReset">重新开始</button>
                     </div>
                     <p data-i18n="ctrlTroubleStartAgain"></p>

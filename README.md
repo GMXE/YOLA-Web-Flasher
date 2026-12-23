@@ -7,7 +7,7 @@ Browser-based firmware updater for **YOLA** and **YOLA Voice**. No installation 
 Open **https://gmxe.github.io/YOLA-Web-Flasher/** in desktop Chrome or Edge. To self-host, publish `dist/index.html` (a single self-contained file) to any HTTPS static host.
 
 1. Pick a device at the top: **YOLA** or **YOLA Voice**.
-2. **YOLA** — choose a `.uf2` firmware file and click **Start update**. A running device is restarted into update mode automatically; the first update asks for the serial port and the boot device once.
+2. **YOLA** — choose a `.uf2` firmware file. For a running device click **Start update** (already-flashed boards usually finish in one click after browser permissions are remembered). For a new board or one already in BOOTSEL (black screen / update disk), click the grey **Factory / new board** button next to it; it opens the USB boot device picker directly. Another board may need to be authorised again once.
 3. **YOLA Voice** — enter update mode as shown on the page, click **Connect device**, choose a `.bin` firmware (or a bundled Bootloader in Bootloader mode), then click **Flash now**.
 4. Update **one device at a time** and keep the USB cable connected until it finishes.
 
@@ -27,7 +27,7 @@ On macOS you can double-click `tools/启动烧录器.command`; on Windows run `t
 ## Development
 
 ```sh
-node tests/run.js                       # offline regression tests (no hardware)
+node tests/run.js                       # offline regression + controller UI flow tests (no hardware)
 node --check core/*.js web/app.js tests/*.js
 python3 tools/build_single.py           # rebuild dist/index.html (single-file build)
 ```

@@ -1,0 +1,2874 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-scheme="mono">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GMXE · YOLA 系统更新</title>
+<style>
+:root {
+    --paper: #f3f1ec;
+    --sheet: #fbfaf7;
+    --sheet-2: #f5f3ee;
+    --ink: #17191b;
+    --ink-2: #3e4341;
+    --muted: #6f726d;
+    --line: #dfdcd4;
+    --line-2: #cfcbc1;
+    --line-3: #b9b5ab;
+    --accent: #17191b;
+    --accent-deep: #34383c;
+    --tint: #eef2ee;
+    --state: #0f7f47;
+    --led: #18b364;
+    --amber: #946200;
+    --amber-bg: #fbf3df;
+    --amber-line: #e9d8ab;
+    --red: #b63434;
+    --red-bg: #fbefef;
+    --red-line: #ecc9c9;
+    --screen: #121815;
+    --mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    --r: 14px;
+}
+
+[data-scheme='signal'] {
+    --accent: #0f7f47;
+    --accent-deep: #0a6a3b;
+    --tint: #eef6f1;
+}
+
+[data-scheme='cobalt'] {
+    --accent: #2447c5;
+    --accent-deep: #1a36a3;
+    --tint: #eef1fa;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+    background:
+        radial-gradient(circle at 1px 1px, rgba(23, 25, 27, .055) 1px, transparent 0) 0 0 / 22px 22px,
+        var(--paper);
+    color: var(--ink);
+    font: 14px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+button, select, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.page { max-width: 1280px; margin: 0 auto; }
+
+/* ---------- 顶部品牌栏 ---------- */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 22px 28px 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.power {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--led);
+    box-shadow: 0 0 0 4px rgba(24, 179, 100, .14);
+    flex: none;
+}
+
+.wordmark {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    line-height: 1;
+}
+
+.brand-divider {
+    width: 1px;
+    height: 14px;
+    background: var(--line-2);
+}
+
+.brand-sub {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.schemes {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--sheet);
+}
+
+.scheme-btn {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.scheme-btn.active { box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+.swatch { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.sw-mono { background: linear-gradient(135deg, #17191b 50%, #18b364 50%); }
+.sw-signal { background: #0f7f47; }
+.sw-cobalt { background: #2447c5; }
+
+.lang {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--sheet);
+}
+
+.lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.lang-btn.active {
+    background: var(--ink);
+    color: var(--sheet);
+}
+
+.proto-tag {
+    font-size: 11.5px;
+    color: var(--ink-2);
+    border: 1px dashed var(--line-3);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+}
+
+/* ---------- 标题与设备切换 ---------- */
+
+.devices {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 22px 28px 20px;
+}
+
+.device-tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(251, 250, 247, .55);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    min-width: 0;
+    transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+.device-tab:hover:not(:disabled) {
+    border-color: var(--line-3);
+    background: var(--sheet);
+}
+
+.device-tab.active {
+    background: var(--sheet);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 14px 30px -24px rgba(23, 25, 27, .4);
+}
+
+.device-tab:disabled { cursor: default; opacity: .62; }
+
+.tab-led {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #b6b7b1;
+    flex: none;
+}
+
+.device-tab[data-state='connected'] .tab-led,
+.device-tab[data-state='done'] .tab-led {
+    background: var(--led);
+    box-shadow: 0 0 0 3px rgba(24, 179, 100, .16);
+}
+
+.device-tab[data-state='restarting'] .tab-led {
+    background: var(--amber);
+    box-shadow: 0 0 0 3px rgba(148, 98, 0, .14);
+}
+
+.device-tab[data-state='flashing'] .tab-led {
+    background: var(--led);
+    animation: pulse 1.1s ease-in-out infinite;
+}
+
+.device-tab[data-state='error'] .tab-led {
+    background: var(--red);
+    box-shadow: 0 0 0 3px rgba(182, 52, 52, .14);
+}
+
+.tab-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+}
+
+.tab-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+}
+
+.tab-chip {
+    font: 500 10.5px var(--mono);
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tab-status {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    flex: none;
+}
+
+.device-tab.active .tab-status { color: var(--ink-2); }
+
+/* ---------- 视图容器 ---------- */
+
+#viewController { display: flex; justify-content: center; }
+
+/* ---------- 控制器视图（沿用 MPE 更新器布局） ---------- */
+
+.ctrl-window {
+    width: min(780px, 100%);
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow:
+        0 1px 0 rgba(23, 25, 27, .04),
+        0 24px 48px -32px rgba(23, 25, 27, .28);
+    padding: 28px 30px 24px;
+}
+
+.ctrl-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.ctrl-title {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.ctrl-chip {
+    font: 500 11px var(--mono);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+    background: var(--sheet-2);
+    flex: none;
+}
+
+.ctrl-sub {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
+.tips {
+    margin: 16px 0 18px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.tips li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.tips li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 8px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--line-3);
+}
+
+.file-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0 6px;
+}
+
+.file-info {
+    font-size: 13px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 140px;
+}
+
+.file-info.has-file {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.ctrl-meta {
+    min-height: 20px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.ctrl-meta.ok { color: var(--state); }
+.ctrl-meta.err { color: var(--red); }
+
+.ctrl-actions { margin: 14px 0 0; }
+
+/* ---------- 通用按钮 ---------- */
+
+.btn {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--line-2);
+    background: var(--sheet);
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 1px 1px rgba(23, 25, 27, .05);
+    white-space: nowrap;
+    transition: border-color .15s ease, background .15s ease, color .15s ease, transform .05s ease;
+}
+
+.btn:hover:not(:disabled) { border-color: var(--line-3); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .42; cursor: default; }
+
+.btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+    background: var(--accent-deep);
+    border-color: var(--accent-deep);
+}
+
+.btn.ghost {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink-2);
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.btn.ghost:hover:not(:disabled) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.btn.small {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+/* ---------- 进度与状态行 ---------- */
+
+.progress-wrap { margin-top: 14px; }
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.progress-top .phase {
+    color: var(--ink-2);
+    font-weight: 600;
+}
+
+.progress-top .pct { font-family: var(--mono); }
+
+.progress-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.progress-track span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: var(--led);
+    transition: width .1s linear;
+}
+
+.progress-wrap[data-kind='err'] .progress-track span { background: #d95b5b; }
+.progress-wrap[data-kind='err'] .pct { color: var(--red); }
+
+.status-line {
+    margin-top: 12px;
+    min-height: 22px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+.status-line.ok { color: var(--state); }
+.status-line.warn { color: var(--amber); }
+.status-line.err { color: var(--red); }
+.status-line.info { color: var(--ink-2); }
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---------- 控制器帮助折叠 ---------- */
+
+.trouble {
+    margin-top: 20px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+}
+
+.trouble summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+}
+
+.trouble summary::-webkit-details-marker { display: none; }
+
+.trouble summary::before {
+    content: '+';
+    width: 13px;
+    font: 600 13px var(--mono);
+    color: var(--muted);
+    flex: none;
+}
+
+.trouble[open] summary::before { content: '–'; }
+
+.trouble p {
+    margin: 9px 0 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+.trouble-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+}
+
+.help-feedback {
+    margin-top: 9px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink-2);
+}
+
+.help-feedback.ok { color: var(--state); }
+.help-feedback.warn { color: var(--amber); }
+.help-feedback.err { color: var(--red); }
+
+/* ---------- YOLA Voice 视图（沿用 GMXE 布局） ---------- */
+
+.modes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--sheet);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.mode:hover:not(:disabled) { border-color: var(--line-3); }
+
+.mode.active {
+    border-color: var(--accent);
+    background: var(--tint);
+    color: var(--ink);
+    box-shadow: 0 0 0 1px var(--accent);
+}
+
+.mode .badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1px 7px;
+    background: var(--sheet-2);
+}
+
+.mode.active .badge {
+    background: var(--sheet);
+    border-color: var(--line-2);
+    color: var(--ink-2);
+}
+
+.mode:disabled { opacity: .45; cursor: default; }
+
+.voice-sheet {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow:
+        0 1px 0 rgba(23, 25, 27, .04),
+        0 24px 48px -32px rgba(23, 25, 27, .28);
+    overflow: hidden;
+}
+
+.side {
+    padding: 24px 22px;
+    background: var(--sheet-2);
+    border-right: 1px solid var(--line);
+}
+
+.side-notice {
+    border: 1px solid var(--amber-line);
+    background: var(--amber-bg);
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin-bottom: 18px;
+}
+
+.side-notice h3 {
+    margin: 0 0 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7a5200;
+}
+
+.side-notice p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #6b4a00;
+}
+
+.side-title {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.steps-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.steps-list li {
+    position: relative;
+    padding-left: 26px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    counter-increment: step;
+}
+
+.steps-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: 1px solid var(--line-2);
+    background: var(--sheet);
+    font: 600 9.5px/15px var(--mono);
+    text-align: center;
+    color: var(--muted);
+}
+
+.steps-list li + li { margin-top: 10px; }
+
+.flow {
+    padding: 22px 26px 20px;
+    min-width: 0;
+}
+
+.stage {
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.stage:first-child { padding-top: 0; }
+.stage:last-child { padding-bottom: 0; border-bottom: 0; }
+
+.stage-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.stage-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--line-2);
+    background: var(--sheet);
+    color: var(--muted);
+    font: 600 10.5px/20px var(--mono);
+    text-align: center;
+    flex: none;
+}
+
+.stage.is-done .stage-num {
+    background: var(--state);
+    border-color: var(--state);
+    color: #fff;
+}
+
+.stage-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.stage-body { padding-left: 31px; }
+
+.bundled {
+    margin: 0 0 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field-label {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.select {
+    font-size: 12.5px;
+    color: var(--ink);
+    background: var(--sheet);
+    border: 1px solid var(--line-2);
+    border-radius: 9px;
+    padding: 7px 10px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.select:disabled { opacity: .5; }
+
+.dropzone {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px;
+    border: 1px dashed var(--line-2);
+    border-radius: 10px;
+    background: var(--sheet-2);
+    color: var(--ink-2);
+    font-size: 13px;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+
+.dropzone:hover:not(:disabled) {
+    border-color: var(--line-3);
+    background: var(--sheet);
+}
+
+.dropzone.drag {
+    border-color: var(--accent);
+    background: var(--tint);
+    color: var(--ink);
+}
+
+.dropzone:disabled { opacity: .5; cursor: default; }
+
+.dropzone .mono, .mono { font-family: var(--mono); }
+
+.hint-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.hint {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.file-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 9px;
+    margin-top: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--sheet-2);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.file-meta.ok { border-color: #cfe3d6; background: #f1f8f4; }
+.file-meta.err { border-color: var(--red-line); background: var(--red-bg); }
+
+.file-name {
+    font: 600 11.5px var(--mono);
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.file-size { color: var(--muted); }
+
+.file-crc {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.file-crc .mono { font-size: 11px; }
+
+.file-badge { margin-left: auto; font-weight: 600; color: var(--state); }
+.file-meta.err .file-badge { color: var(--red); margin-left: 0; }
+
+.device-info {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border: 1px dashed var(--line-2);
+    border-radius: 8px;
+    background: var(--sheet-2);
+    font: 500 11.5px/1.65 var(--mono);
+    color: var(--muted);
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+.log-panel {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+}
+
+.log-panel summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+}
+
+.log-panel summary::-webkit-details-marker { display: none; }
+
+.log-panel summary::before {
+    content: '+';
+    width: 12px;
+    font: 600 13px var(--mono);
+    color: var(--muted);
+}
+
+.log-panel[open] summary::before { content: '–'; }
+
+.log {
+    margin-top: 9px;
+    max-height: 132px;
+    overflow: auto;
+    background: var(--screen);
+    color: #b9c8bf;
+    border-radius: 9px;
+    padding: 9px 11px;
+    font: 10.5px/1.65 var(--mono);
+}
+
+.log p { margin: 0; font: inherit; color: inherit; }
+.log .t { color: #708077; margin-right: 7px; }
+.log .log-empty { color: #7e8e85; }
+
+/* ---------- 页脚 ---------- */
+
+.foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin: 20px 28px 0;
+    padding: 18px 0 34px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.7;
+}
+
+.foot-main { min-width: 260px; flex: 1; }
+.foot-main p { margin: 0 0 3px; max-width: 72ch; }
+
+.demo { flex: none; text-align: right; }
+
+.demo summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    border: 1px dashed var(--line-3);
+    border-radius: 999px;
+    padding: 4px 11px;
+}
+
+.demo summary::-webkit-details-marker { display: none; }
+
+.demo-body {
+    margin-top: 8px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--sheet);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+/* ---------- 模拟设备选择弹窗 ---------- */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 18, 15, .46);
+    backdrop-filter: blur(3px);
+}
+
+.modal-sheet {
+    position: relative;
+    width: min(440px, 100%);
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 34px 90px -24px rgba(0, 0, 0, .5);
+    padding: 20px;
+}
+
+.modal-sheet h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.modal-sub {
+    margin: 6px 0 14px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+.device-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.device-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--sheet-2);
+    cursor: pointer;
+    color: var(--ink);
+}
+
+.device-row:hover { border-color: var(--line-3); }
+
+.device-row.selected {
+    border-color: var(--accent);
+    background: var(--tint);
+    box-shadow: 0 0 0 1px var(--accent);
+}
+
+.d-name { display: block; font-size: 13px; font-weight: 650; }
+.d-detail { display: block; margin-top: 3px; font: 11px var(--mono); color: var(--muted); }
+
+.radio {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-2);
+    flex: none;
+    display: grid;
+    place-items: center;
+}
+
+.device-row.selected .radio { border-color: var(--accent); }
+
+.device-row.selected .radio::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* ---------- 动效与响应式 ---------- */
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+    }
+}
+
+@media (max-width: 980px) {
+    .topbar, .devices, .stage-wrap { padding-left: 20px; padding-right: 20px; }
+    .foot { margin-left: 20px; margin-right: 20px; }
+}
+
+@media (max-width: 860px) {
+    .voice-sheet { grid-template-columns: minmax(0, 1fr); }
+    .side {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 18px 20px;
+    }
+    .flow { padding: 18px 20px 18px; }
+}
+
+@media (max-width: 620px) {
+    .devices { grid-template-columns: minmax(0, 1fr); }
+    .ctrl-window { padding: 22px 18px 20px; }
+    .ctrl-head { flex-direction: column; gap: 10px; }
+    .tab-chip { white-space: normal; }
+    .stage-body { padding-left: 0; }
+    .file-badge { margin-left: 0; }
+    .side { padding: 16px; }
+    .flow { padding: 16px; }
+}
+
+.stage-wrap { padding: 0 28px 4px; }
+
+@media (max-width: 980px) {
+    .stage-wrap { padding-left: 20px; padding-right: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="power" aria-hidden="true"></span>
+            <span class="wordmark">GMXE</span>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <span class="brand-sub" data-i18n="brandSub">YOLA 系统更新</span>
+        </div>
+        <div class="tools">
+            <div class="schemes" role="group" aria-label="Color scheme">
+                <button type="button" class="scheme-btn active" data-scheme="mono" data-i18n-title="schemeMonoTitle" aria-label="Ink"><span class="swatch sw-mono"></span></button>
+                <button type="button" class="scheme-btn" data-scheme="signal" data-i18n-title="schemeSignalTitle" aria-label="Signal green"><span class="swatch sw-signal"></span></button>
+                <button type="button" class="scheme-btn" data-scheme="cobalt" data-i18n-title="schemeCobaltTitle" aria-label="Cobalt"><span class="swatch sw-cobalt"></span></button>
+            </div>
+            <div class="lang" role="group" aria-label="Language / 语言">
+                <button type="button" class="lang-btn active" data-lang="zh">中</button>
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <span class="proto-tag" data-i18n="protoTag">交互原型</span>
+        </div>
+    </header>
+
+    <!-- ============ 顶部设备状态按钮 ============ -->
+    <nav class="devices" role="tablist" aria-label="Devices">
+        <button type="button" class="device-tab active" id="tabController" role="tab" aria-selected="true" aria-controls="viewController" data-state="idle">
+            <span class="tab-led" aria-hidden="true"></span>
+            <span class="tab-main">
+                <span class="tab-name" data-i18n="tabCtrlName">YOLA</span>
+            </span>
+            <span class="tab-status" id="tabCtrlStatus">未连接</span>
+        </button>
+        <button type="button" class="device-tab" id="tabVoice" role="tab" aria-selected="false" aria-controls="viewVoice" data-state="idle">
+            <span class="tab-led" aria-hidden="true"></span>
+            <span class="tab-main">
+                <span class="tab-name" data-i18n="tabVoiceName">YOLA Voice</span>
+            </span>
+            <span class="tab-status" id="tabVoiceStatus">未连接</span>
+        </button>
+    </nav>
+
+    <div class="stage-wrap">
+
+        <!-- ============ 控制器视图 ============ -->
+        <section class="view" id="viewController" role="tabpanel" aria-labelledby="tabController">
+            <div class="ctrl-window">
+                <div class="ctrl-head">
+                    <div>
+                        <h2 class="ctrl-title" data-i18n="ctrlTitle">更新 YOLA 固件</h2>
+                        <p class="ctrl-sub" data-i18n="ctrlSubtitle"></p>
+                    </div>
+                </div>
+
+                <ul class="tips">
+                    <li data-i18n="ctrlTip1"></li>
+                    <li data-i18n="ctrlTip2"></li>
+                    <li data-i18n="ctrlTip3"></li>
+                    <li data-i18n="ctrlTip4"></li>
+                </ul>
+
+                <div class="file-row">
+                    <button type="button" class="btn" id="ctrlChooseBtn" data-i18n="ctrlChooseBtn">选择固件…</button>
+                    <input type="file" id="ctrlFileInput" accept=".uf2,application/octet-stream" hidden>
+                    <span class="file-info" id="ctrlFileInfo">尚未选择固件</span>
+                    <button type="button" class="btn ghost" id="ctrlSampleBtn" data-i18n="btnSample">使用示例固件</button>
+                </div>
+                <div class="ctrl-meta" id="ctrlFileMeta"></div>
+
+                <div class="ctrl-actions">
+                    <button type="button" class="btn primary" id="ctrlMainBtn" disabled>开始更新</button>
+                </div>
+
+                <div class="progress-wrap" id="ctrlProgressWrap" hidden data-kind="info">
+                    <div class="progress-top">
+                        <span class="phase" id="ctrlPhase">准备中…</span>
+                        <span class="pct" id="ctrlPct">0%</span>
+                    </div>
+                    <div class="progress-track"><span id="ctrlBar"></span></div>
+                </div>
+
+                <div class="status-line" id="ctrlStatus" role="status" aria-live="polite"></div>
+
+                <details class="trouble">
+                    <summary data-i18n="ctrlTroubleSummary">遇到问题？点这里看办法</summary>
+                    <p data-i18n="ctrlTroubleBlackText"></p>
+                    <div class="trouble-actions">
+                        <button type="button" class="btn small" id="ctrlBlackBtn" data-i18n="ctrlHelpBlack">设备屏幕是黑的</button>
+                        <button type="button" class="btn small" id="ctrlResetBtn" data-i18n="ctrlHelpReset">重新开始</button>
+                    </div>
+                    <p data-i18n="ctrlTroubleStartAgain"></p>
+                    <p data-i18n="ctrlTroubleDisk"></p>
+                    <div class="trouble-actions">
+                        <button type="button" class="btn small" id="ctrlDiskBtn" data-i18n="ctrlHelpDisk">改用拖文件方式</button>
+                    </div>
+                    <p data-i18n="ctrlTroubleSave"></p>
+                    <div class="trouble-actions">
+                        <button type="button" class="btn small" id="ctrlSaveBtn" data-i18n="ctrlHelpSave">保存固件文件</button>
+                    </div>
+                    <p data-i18n="ctrlTroubleNote"></p>
+                    <div class="help-feedback" id="ctrlHelpFeedback" hidden></div>
+                </details>
+            </div>
+        </section>
+
+        <!-- ============ YOLA Voice 视图 ============ -->
+        <section class="view" id="viewVoice" role="tabpanel" aria-labelledby="tabVoice" hidden>
+            <nav class="modes" role="group" aria-label="Mode">
+                <button type="button" class="mode active" id="voiceModeFirmware" data-mode="firmware" aria-pressed="true">
+                    <span data-i18n="modeFirmware">固件升级</span>
+                    <span class="badge" data-i18n="modeBadgeFirmware">常规</span>
+                </button>
+                <button type="button" class="mode" id="voiceModeBootloader" data-mode="bootloader" aria-pressed="false">
+                    <span data-i18n="modeBootloader">Bootloader 烧录</span>
+                    <span class="badge" data-i18n="modeBadgeBootloader">首次 / 恢复</span>
+                </button>
+            </nav>
+
+            <div class="voice-sheet">
+                <aside class="side">
+                    <div class="side-notice" id="voiceNotice" hidden>
+                        <h3 data-i18n="noticeTitle">注意事项</h3>
+                        <p data-i18n="voiceNotice"></p>
+                    </div>
+                    <h3 class="side-title" id="voiceGuideTitle"></h3>
+                    <ol class="steps-list" id="voiceGuideList"></ol>
+                </aside>
+
+                <div class="flow">
+                    <section class="stage" id="voiceStage1">
+                        <div class="stage-head">
+                            <span class="stage-num">1</span>
+                            <h3 class="stage-title" data-i18n="voiceStep1">连接设备</h3>
+                        </div>
+                        <div class="stage-body">
+                            <div class="controls">
+                                <button type="button" class="btn primary" id="voiceConnectBtn">连接设备</button>
+                            </div>
+                            <div class="status-line" id="voiceConnStatus" role="status" aria-live="polite"></div>
+                            <div class="device-info" id="voiceDeviceInfo" hidden></div>
+                        </div>
+                    </section>
+
+                    <section class="stage" id="voiceStage2">
+                        <div class="stage-head">
+                            <span class="stage-num">2</span>
+                            <h3 class="stage-title" data-i18n="voiceStep2">选择固件</h3>
+                        </div>
+                        <div class="stage-body">
+                            <div class="bundled" id="voiceBundledPanel" hidden>
+                                <label class="field-label" for="voiceBundled" data-i18n="voiceBundledLabel">内置 Bootloader 版本</label>
+                                <select id="voiceBundled" class="select">
+                                    <option value="gxd2s" data-i18n="voiceBundled1"></option>
+                                    <option value="gxdTest" data-i18n="voiceBundled2"></option>
+                                </select>
+                            </div>
+                            <button type="button" class="dropzone" id="voiceDropzone" data-i18n-html="voiceDropzoneHtml"></button>
+                            <input type="file" id="voiceFileInput" accept=".bin,application/octet-stream" hidden>
+                            <div class="hint-row">
+                                <p class="hint" id="voiceFileHint"></p>
+                                <button type="button" class="btn ghost small" id="voiceSampleBtn" data-i18n="btnSample">使用示例固件</button>
+                            </div>
+                            <div class="file-meta" id="voiceFileMeta" hidden></div>
+                        </div>
+                    </section>
+
+                    <section class="stage" id="voiceStage3">
+                        <div class="stage-head">
+                            <span class="stage-num">3</span>
+                            <h3 class="stage-title" data-i18n="voiceStep3">烧录</h3>
+                        </div>
+                        <div class="stage-body">
+                            <div class="controls">
+                                <button type="button" class="btn primary" id="voiceFlashBtn" disabled>开始烧录</button>
+                            </div>
+                            <div class="status-line" id="voiceStatus" role="status" aria-live="polite"></div>
+                            <div class="progress-wrap" id="voiceProgressWrap" data-kind="info">
+                                <div class="progress-top">
+                                    <span class="phase" id="voicePhase">准备中…</span>
+                                    <span class="pct" id="voicePct">0%</span>
+                                </div>
+                                <div class="progress-track"><span id="voiceBar"></span></div>
+                            </div>
+                            <details class="log-panel">
+                                <summary data-i18n="voiceLogSummary">查看日志</summary>
+                                <div class="log" id="voiceLog"></div>
+                            </details>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="foot">
+        <div class="foot-main">
+            <p data-i18n="footBrowser"></p>
+            <p data-i18n="footDriver"></p>
+            <p data-i18n="footPrototype"></p>
+        </div>
+        <details class="demo">
+            <summary data-i18n="demoSummary">演示控制</summary>
+            <div class="demo-body">
+                <button type="button" class="btn small" id="demoCtrlFail" data-i18n="demoCtrlFail"></button>
+                <button type="button" class="btn small" id="demoVoiceFail" data-i18n="demoVoiceFail"></button>
+                <button type="button" class="btn small" id="demoReset" data-i18n="demoReset"></button>
+            </div>
+        </details>
+    </footer>
+</div>
+
+<!-- 模拟设备选择弹窗 -->
+<div class="modal" id="pickerModal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" aria-describedby="pickerSub">
+        <h2 id="pickerTitle"></h2>
+        <p class="modal-sub" id="pickerSub"></p>
+        <div class="device-list" id="pickerList" role="listbox" aria-label="Devices"></div>
+        <div class="modal-actions">
+            <button type="button" class="btn" id="pickerCancel">取消</button>
+            <button type="button" class="btn primary" id="pickerConnect" disabled>连接</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    var I18N = {
+        zh: {
+            docTitle: 'GMXE · YOLA 系统更新',
+            brandSub: 'YOLA 系统更新',
+            protoTag: '交互原型',
+            schemeMonoTitle: '配色：墨黑',
+            schemeSignalTitle: '配色：信号绿',
+            schemeCobaltTitle: '配色：钴蓝',
+            heroTitle: '两台设备，一处更新。',
+            heroLead: '先更新 YOLA，再更新 YOLA Voice。一次只连接一台设备。',
+            tabCtrlName: 'YOLA',
+            tabVoiceName: 'YOLA Voice',
+            tabLocked: '更新进行中，完成后再切换设备。',
+
+            statusIdle: '未连接',
+            statusBoot: '等待继续',
+            statusFlashing: '更新中',
+            statusDone: '已完成',
+            statusError: '失败',
+            statusConnected: '已连接',
+
+            ctrlTitle: '更新 YOLA 固件',
+            ctrlSubtitle: '选好固件，点击「开始更新」。',
+            ctrlTip1: '只连接一台 YOLA 设备，关掉串口监视器和调试页面。',
+            ctrlTip2: '第一次更新会弹出两次设备选择；以后再更新会自动完成。',
+            ctrlTip3: '设备屏幕变黑是正常现象。',
+            ctrlTip4: '更新过程中不要拔掉 USB 线。',
+            ctrlChooseBtn: '选择固件…',
+            ctrlFileNone: '尚未选择固件',
+            btnSample: '使用示例固件',
+            btnStartUpdate: '开始更新',
+            btnContinueUpdate: '继续烧入…',
+            btnBusy: '正在处理…',
+            ctrlTroubleSummary: '遇到问题？点这里看办法',
+            ctrlTroubleBlackText: '设备插上后屏幕就是黑的？说明它已经在等待更新，可以跳过第一次选择。',
+            ctrlHelpBlack: '设备屏幕是黑的',
+            ctrlHelpReset: '重新开始',
+            ctrlTroubleStartAgain: '如果列表里还是没有设备：先拔掉 USB，按住设备上的 BOOTSEL 小按钮不放，再插上 USB，等屏幕变黑后松手，然后重新点「开始更新」。',
+            ctrlTroubleDisk: '一直找不到 USB 设备？电脑桌面可能出现一个 YOLA 更新磁盘。可以改用这个磁盘写入：',
+            ctrlHelpDisk: '改用拖文件方式',
+            ctrlTroubleSave: '也可以点「保存固件文件」，再把它拖进那个磁盘。',
+            ctrlHelpSave: '保存固件文件',
+            ctrlTroubleNote: 'Windows 首次使用如无法识别设备，请安装 WinUSB 驱动（Zadig）。如果浏览器拦截页面，请用 HTTPS 或 localhost 打开。',
+
+            ctrlNeedFile: '请先选择 YOLA 固件。',
+            ctrlReady: '连接设备后，点击「开始更新」。',
+            ctrlSerialPickTitle: '选择 YOLA 设备',
+            ctrlSerialPickSub: '浏览器会先询问权限，用来让 YOLA 进入更新模式。',
+            ctrlBootPickTitle: '选择 YOLA 启动设备',
+            ctrlBootPickSub: 'YOLA 正在重启，屏幕变黑是正常的。请选择弹窗里的 YOLA 设备。',
+            pickerDevSerialName: 'YOLA',
+            pickerDevSerialDetail: '更新接口',
+            pickerDevBootName: 'YOLA Boot',
+            pickerDevBootDetail: '启动模式',
+            pickerDevDiskName: 'YOLA',
+            pickerDevDiskDetail: '更新磁盘',
+            pickerConnect: '连接',
+            pickerWrite: '写入',
+            pickerCancel: '取消',
+            ctrlRestarting: '设备正在重启，屏幕变黑是正常的。请点击「继续烧入…」，在弹窗里选择 YOLA 启动设备。',
+            ctrlCancelled: '已取消选择。准备好后再点一次。',
+            ctrlBootDirect: '请点击「继续烧入…」，在弹窗里选中 YOLA 启动设备。',
+            ctrlDiskPick: '请点击「继续烧入…」，选中 YOLA 磁盘，并点「允许」让页面写入。',
+            ctrlDiskPickTitle: '选择 YOLA 磁盘',
+            ctrlDiskPickSub: '选中电脑桌面上的 YOLA 更新磁盘根目录。',
+            ctrlWriting: '正在写入并核对，请勿拔线…',
+            ctrlWritingDisk: '正在复制固件到磁盘，请勿拔线…',
+            ctrlDoneUsb: '更新完成！YOLA 会自动重启。请等屏幕亮起，确认版本并试一下演奏功能。',
+            ctrlDiskDone: '固件已复制。请等 YOLA 重启，然后在屏幕上确认版本并试一下演奏功能。',
+            ctrlDiskCancelled: '已取消选择磁盘。请点击「继续烧入…」重试。',
+            ctrlErrWrite: '写入后回读校验不一致。请保持 USB 连接并点击「继续烧入…」重试；如果还是不行，请按住 BOOTSEL 按钮重新插上 USB。',
+            ctrlSaved: '已保存固件文件，可手动拖入 YOLA 更新磁盘。',
+
+            errCtrlExt: '请选择 YOLA 固件文件。',
+            errCtrlSize: '固件文件大小不对，请重新获取 YOLA 固件。',
+            errCtrlFormat: '固件文件损坏或不是有效的 YOLA 固件，请重新获取。',
+            errCtrlChip: '选错固件了：这台设备是 YOLA，但固件不匹配。没有写入任何内容，请换正确固件再试。',
+
+            phaseReady: '准备中…',
+            phaseErase: '擦除中…',
+            phaseWrite: '写入中…',
+            phaseCopy: '复制固件…',
+            phaseVerify: '回读校验…',
+            phaseReboot: '重启设备…',
+            phaseManifest: '完成中…',
+            phaseDone: '完成',
+            fileOk: '检查通过',
+
+            modeFirmware: '固件升级',
+            modeBootloader: 'Bootloader 烧录',
+            modeBadgeFirmware: '常规',
+            modeBadgeBootloader: '首次 / 恢复',
+            noticeTitle: '注意事项',
+            voiceNotice: '常规升级 YOLA VOICE 固件请用「固件升级」。只有修复或升级 Bootloader 时才需要此模式。请使用 GXD DSP 板上的原生 USB-C 测试接口，接口位置见 GXD DSP 板文档。',
+            voiceGuideTitleFirmware: '进入升级模式',
+            voiceGuideTitleBootloader: 'Bootloader 烧录步骤',
+            guideFirmware: [
+                '用 USB-C 数据线将 YOLA VOICE 侧面的 USB-C 接口连接到电脑。',
+                '同时按住 YOLA VOICE 上的 CONFIG + 和 − 键。等 YOLA 屏幕显示「Update Voice」后，选择「Yes」进入升级模式。',
+                '点击「连接设备」，在弹窗中选择「YOLA Voice ex」，再点击「连接」。',
+                '在「选择固件」中打开 YOLA VOICE 固件文件（.bin）。',
+                '点击「开始烧录」，保持连接。烧录完成后，YOLA 会自动重新连接 YOLA VOICE。屏幕显示「Ready」就可以使用了。'
+            ],
+            guideBootloader: [
+                '用 USB-C 数据线将测试接口连接到电脑。',
+                '按住 BOOT 键，按一下 RESET 键并松开，最后松开 BOOT 键，进入 STM32 系统 DFU 模式。',
+                '点击「连接设备」，在弹窗中选择 DFU 设备，再点击「连接」。',
+                '在「内置 Bootloader 版本」中选择要烧录的版本。',
+                '点击「开始烧录」。烧录完成前请勿拔线。'
+            ],
+            voiceStep1: '连接设备',
+            voiceStep2: '选择固件',
+            voiceStep3: '烧录',
+            voiceDropzoneHtml: '点击选择，或将 <span class="mono">.bin</span> 固件文件拖到此处',
+            voiceBundledLabel: '内置 Bootloader 版本',
+            voiceBundled1: 'GXD_2s_boot_v1.0.bin（推荐）',
+            voiceBundled2: 'GXD_test_boot_v1.0.bin',
+            voiceFileHintFirmware: '选择正式固件 .bin（需以 APP_TYPE=BOOT_QSPI 编译）',
+            voiceFileHintBootloader: '选择 bootloader .bin，或从上方内置版本中选择',
+            voiceLogSummary: '查看日志',
+            btnConnect: '连接设备',
+            btnDisconnect: '断开连接',
+            btnFlashVoice: '开始烧录',
+            voiceConnIdle: '尚未连接。先让设备进入升级模式，再点击「连接设备」。',
+            voiceConnected: '设备已连接，烧录地址匹配（{addr}）。',
+            voiceAddrMismatch: '注意：设备地址 {actual} 与当前模式「{mode}」预期的 {expected} 不一致，请确认模式是否正确。',
+            voiceCancelled: '已取消选择。准备好后，再点一次「连接设备」。',
+            voiceDisconnected: '已断开。',
+            voicePickTitle: '选择 YOLA Voice DFU 设备',
+            voicePickSub: '请先让 YOLA Voice 进入升级模式（屏幕显示 Update Voice → Yes）。',
+            pickerDevVoiceName: 'YOLA Voice ex',
+            pickerDevVoiceDetail: 'Daisy Bootloader · 0483:df11',
+            voiceDeviceProduct: '产品：YOLA Voice ex',
+            voiceDeviceVendor: '厂商：GMXE',
+            voiceDeviceMem: '内存映射：@Flash /0x90000000/64*4Kg/0x90040000/60*64Kg',
+            voiceDeviceAddr: '烧录地址：{addr}',
+            voiceStatusPrompt: '连接设备并选择固件后，点击「开始烧录」。',
+            voiceStatusFlashing: '烧录中，请勿拔出设备…',
+            voiceStatusDone: '烧录成功！设备将自动复位并运行新固件。',
+            voiceStatusError: '烧录失败：写入失败，设备已断开。请重新插线并再次进入升级模式后重试。',
+            errVoiceExt: '请选择 .bin 固件文件。',
+            errVoiceEmpty: '固件文件是空的。',
+            errVoiceSize: '文件过大（{size}），超过当前模式上限 {max}。',
+            errVoiceRead: '无法读取固件文件，请重新选择。',
+
+            logEmpty: '暂无日志。',
+            logConnected: '已连接：{name} [{detail}]',
+            logAddr: '识别到烧录地址 {addr}（传输块 1024 B）',
+            logDisconnected: '已断开。',
+            logStart: '开始烧录：{file}（{size}） → {addr}',
+            logFile: '已选择固件：{name}（{size}）',
+            logErase: '擦除 Flash…',
+            logWrite: '写入固件…',
+            logManifest: '完成中…',
+            logDone: '烧录成功。',
+            logFail: '烧录失败。',
+
+            footBrowser: '仅支持桌面 Chrome / Edge；页面需要 HTTPS 或 localhost。',
+            footDriver: 'Windows 首次使用如无法识别设备，可能需要安装 WinUSB 驱动（Zadig）。',
+            footPrototype: '本页为交互原型：设备选择与烧录结果均为模拟，不会访问 USB 或串口。',
+            demoSummary: '演示控制',
+            demoCtrlFail: '模拟 YOLA 写入失败',
+            demoVoiceFail: '模拟 Voice 烧录失败',
+            demoReset: '重置全部'
+        },
+        en: {
+            docTitle: 'GMXE · YOLA System Updater',
+            brandSub: 'YOLA System Updater',
+            protoTag: 'Interactive prototype',
+            schemeMonoTitle: 'Scheme: Ink',
+            schemeSignalTitle: 'Scheme: Signal green',
+            schemeCobaltTitle: 'Scheme: Cobalt',
+            heroTitle: 'Two devices. One place.',
+            heroLead: 'Update YOLA first, then YOLA Voice. Connect one device at a time.',
+            tabCtrlName: 'YOLA',
+            tabVoiceName: 'YOLA Voice',
+            tabLocked: 'Update in progress — finish before switching devices.',
+
+            statusIdle: 'Not connected',
+            statusBoot: 'Waiting',
+            statusFlashing: 'Updating',
+            statusDone: 'Done',
+            statusError: 'Failed',
+            statusConnected: 'Connected',
+
+            ctrlTitle: 'Update YOLA Firmware',
+            ctrlSubtitle: 'Choose firmware, then click “Start update”.',
+            ctrlTip1: 'Connect only one YOLA device and close serial monitors or debug pages.',
+            ctrlTip2: 'The first update asks you to pick a device twice. Later updates run automatically.',
+            ctrlTip3: 'A black device screen is normal.',
+            ctrlTip4: 'Do not unplug the USB cable during the update.',
+            ctrlChooseBtn: 'Choose firmware…',
+            ctrlFileNone: 'No firmware chosen',
+            btnSample: 'Use sample firmware',
+            btnStartUpdate: 'Start update',
+            btnContinueUpdate: 'Continue update…',
+            btnBusy: 'Working…',
+            ctrlTroubleSummary: 'Trouble connecting or updating?',
+            ctrlTroubleBlackText: 'Device screen already black? It is already waiting to be updated, so you can skip the first pick.',
+            ctrlHelpBlack: 'Device screen is black',
+            ctrlHelpReset: 'Start over',
+            ctrlTroubleStartAgain: 'If a device still does not appear: unplug USB, hold the small BOOTSEL button, plug USB back in, release it after the screen turns black, then click “Start update” again.',
+            ctrlTroubleDisk: 'Still cannot find a USB device? The computer may show a YOLA update disk. You can write the firmware through that disk instead:',
+            ctrlHelpDisk: 'Use disk method',
+            ctrlTroubleSave: 'You can also save the checked firmware file and drag it into that disk yourself.',
+            ctrlHelpSave: 'Save firmware file',
+            ctrlTroubleNote: 'On Windows, if the device is not recognized, install the WinUSB driver (Zadig). If the browser blocks the page, open it over HTTPS or localhost.',
+
+            ctrlNeedFile: 'Choose YOLA firmware first.',
+            ctrlReady: 'Connect the device, then click “Start update”.',
+            ctrlSerialPickTitle: 'Choose the YOLA device',
+            ctrlSerialPickSub: 'The browser asks for permission first so YOLA can enter update mode.',
+            ctrlBootPickTitle: 'Choose the YOLA boot device',
+            ctrlBootPickSub: 'YOLA is restarting; a black screen is normal. Choose the YOLA device in the pop-up.',
+            pickerDevSerialName: 'YOLA',
+            pickerDevSerialDetail: 'Update interface',
+            pickerDevBootName: 'YOLA Boot',
+            pickerDevBootDetail: 'Boot mode',
+            pickerDevDiskName: 'YOLA',
+            pickerDevDiskDetail: 'Update disk',
+            pickerConnect: 'Connect',
+            pickerWrite: 'Write',
+            pickerCancel: 'Cancel',
+            ctrlRestarting: 'The device is restarting — a black screen is normal. Click “Continue update…” and pick the YOLA boot device in the pop-up.',
+            ctrlCancelled: 'Selection cancelled. Click again when ready.',
+            ctrlBootDirect: 'Click “Continue update…” and pick the YOLA boot device in the pop-up.',
+            ctrlDiskPick: 'Click “Continue update…”, select the YOLA disk, and click “Allow” to let the page write to it.',
+            ctrlDiskPickTitle: 'Choose the YOLA disk',
+            ctrlDiskPickSub: 'Pick the YOLA update disk root on your desktop.',
+            ctrlWriting: 'Writing and checking the firmware. Do not unplug the cable…',
+            ctrlWritingDisk: 'Copying firmware to the disk. Do not unplug the cable…',
+            ctrlDoneUsb: 'Update complete! YOLA will restart. Wait for the screen to turn on, check the version, and try playing.',
+            ctrlDiskDone: 'Firmware copied. Wait for YOLA to restart, then check the version on the screen and try playing.',
+            ctrlDiskCancelled: 'Disk selection cancelled. Click “Continue update…” to try again.',
+            ctrlErrWrite: 'Read-back verification did not match. Keep the USB cable connected and click “Continue update…” to try again. If it still fails, hold BOOTSEL while plugging USB back in.',
+            ctrlSaved: 'Firmware file saved. Drag it into the YOLA update disk manually.',
+
+            errCtrlExt: 'Choose a YOLA firmware file.',
+            errCtrlSize: 'Invalid firmware file size. Get the YOLA firmware again.',
+            errCtrlFormat: 'The firmware file is damaged or not a valid YOLA firmware. Get it again.',
+            errCtrlChip: 'Wrong firmware: this device is YOLA, but the firmware does not match. Nothing was written. Choose the correct firmware and try again.',
+
+            phaseReady: 'Preparing…',
+            phaseErase: 'Erasing…',
+            phaseWrite: 'Writing…',
+            phaseCopy: 'Copying…',
+            phaseVerify: 'Verifying…',
+            phaseReboot: 'Rebooting…',
+            phaseManifest: 'Finishing…',
+            phaseDone: 'Done',
+            fileOk: 'Checks passed',
+
+            modeFirmware: 'Firmware update',
+            modeBootloader: 'Bootloader flash',
+            modeBadgeFirmware: 'Standard',
+            modeBadgeBootloader: 'First time / Recovery',
+            noticeTitle: 'Before you flash',
+            voiceNotice: 'For regular YOLA VOICE updates, use “Firmware update”. Use this mode only to repair or update the bootloader. You’ll need the built-in USB-C test port on the GXD DSP board. See the board documentation for its location.',
+            voiceGuideTitleFirmware: 'Enter update mode',
+            voiceGuideTitleBootloader: 'How to flash the bootloader',
+            guideFirmware: [
+                'Use a USB-C data cable to connect the USB-C port on the side of YOLA VOICE to your computer.',
+                'Hold down the CONFIG + and − buttons on YOLA VOICE together. When “Update Voice” appears on the YOLA screen, select “Yes” to enter update mode.',
+                'Click “Connect device”, select “YOLA Voice ex” in the pop-up, then click “Connect”.',
+                'Under “Choose firmware”, open the YOLA VOICE firmware file (.bin).',
+                'Click “Flash now” and keep the cable connected. Once flashing finishes, YOLA reconnects to YOLA VOICE automatically. When the screen shows “Ready”, you can use it again.'
+            ],
+            guideBootloader: [
+                'Connect the test port to your computer with a USB-C data cable.',
+                'Hold down BOOT, press and release RESET, then release BOOT to enter STM32 system DFU mode.',
+                'Click “Connect device”, select the DFU device in the pop-up, then click “Connect”.',
+                'Choose a version under “Bundled bootloader version”.',
+                'Click “Flash now”. Keep the cable connected until flashing finishes.'
+            ],
+            voiceStep1: 'Connect device',
+            voiceStep2: 'Choose firmware',
+            voiceStep3: 'Flash',
+            voiceDropzoneHtml: 'Click to choose, or drop a <span class="mono">.bin</span> firmware file here',
+            voiceBundledLabel: 'Bundled bootloader version',
+            voiceBundled1: 'GXD_2s_boot_v1.0.bin (recommended)',
+            voiceBundled2: 'GXD_test_boot_v1.0.bin',
+            voiceFileHintFirmware: 'Choose a production firmware .bin (built with APP_TYPE=BOOT_QSPI)',
+            voiceFileHintBootloader: 'Choose a bootloader .bin, or pick a bundled version above',
+            voiceLogSummary: 'View log',
+            btnConnect: 'Connect device',
+            btnDisconnect: 'Disconnect',
+            btnFlashVoice: 'Flash now',
+            voiceConnIdle: 'Not connected. Put the device into update mode, then click “Connect device”.',
+            voiceConnected: 'Device connected, flash address matches ({addr}).',
+            voiceAddrMismatch: 'Note: device address {actual} does not match the expected {expected} for the current mode ({mode}). Please double-check the mode.',
+            voiceCancelled: 'Selection cancelled. Click “Connect device” again when ready.',
+            voiceDisconnected: 'Disconnected.',
+            voicePickTitle: 'Choose the YOLA Voice DFU device',
+            voicePickSub: 'First put YOLA Voice into update mode (the screen shows Update Voice → Yes).',
+            pickerDevVoiceName: 'YOLA Voice ex',
+            pickerDevVoiceDetail: 'Daisy Bootloader · 0483:df11',
+            voiceDeviceProduct: 'Product: YOLA Voice ex',
+            voiceDeviceVendor: 'Vendor: GMXE',
+            voiceDeviceMem: 'Memory map: @Flash /0x90000000/64*4Kg/0x90040000/60*64Kg',
+            voiceDeviceAddr: 'Flash address: {addr}',
+            voiceStatusPrompt: 'Connect the device and choose firmware, then click “Flash now”.',
+            voiceStatusFlashing: 'Flashing — do not unplug the device…',
+            voiceStatusDone: 'Flash successful! The device will reset and run the new firmware.',
+            voiceStatusError: 'Flash failed: the write failed and the device disconnected. Reconnect the cable, enter update mode again, and retry.',
+            errVoiceExt: 'Choose a .bin firmware file.',
+            errVoiceEmpty: 'The firmware file is empty.',
+            errVoiceSize: 'File too large ({size}); the limit for this mode is {max}.',
+            errVoiceRead: 'Could not read the firmware file. Choose it again.',
+
+            logEmpty: 'No log yet.',
+            logConnected: 'Connected: {name} [{detail}]',
+            logAddr: 'Flash address {addr} (transfer block 1024 B)',
+            logDisconnected: 'Disconnected.',
+            logStart: 'Flashing {file} ({size}) → {addr}',
+            logFile: 'Firmware selected: {name} ({size})',
+            logErase: 'Erasing flash…',
+            logWrite: 'Writing firmware…',
+            logManifest: 'Finishing…',
+            logDone: 'Flash succeeded.',
+            logFail: 'Flash failed.',
+
+            footBrowser: 'Desktop Chrome / Edge only. The page needs HTTPS or localhost.',
+            footDriver: 'On Windows, if a device is not recognized, you may need the WinUSB driver (Zadig).',
+            footPrototype: 'Interactive prototype: device selection and flashing are simulated. No USB or serial access happens on this page.',
+            demoSummary: 'Demo controls',
+            demoCtrlFail: 'Simulate YOLA write failure',
+            demoVoiceFail: 'Simulate Voice flash failure',
+            demoReset: 'Reset all'
+        }
+    };
+
+    var lang = 'zh';
+    var scheme = 'mono';
+    var currentView = 'controller';
+
+    function t(key, vars) {
+        var table = I18N[lang] || I18N.zh;
+        var s = table[key];
+        if (s === undefined) s = I18N.zh[key];
+        if (s === undefined) return key;
+        if (!vars) return String(s);
+        return String(s).replace(/\{(\w+)\}/g, function (m, k) {
+            return vars[k] === undefined ? '' : String(vars[k]);
+        });
+    }
+
+    function tList(key) {
+        var table = I18N[lang] || I18N.zh;
+        return table[key] || I18N.zh[key] || [];
+    }
+
+    function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    function niceSize(n) {
+        if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(2) + ' MiB';
+        if (n >= 1024) return (n / 1024).toFixed(1) + ' KiB';
+        return n + ' B';
+    }
+
+    function hex8(n) {
+        return '0x' + ('00000000' + (n >>> 0).toString(16)).slice(-8);
+    }
+
+    function crc32(bytes) {
+        var table = crc32.table;
+        if (!table) {
+            table = new Uint32Array(256);
+            for (var n = 0; n < 256; n++) {
+                var c = n;
+                for (var k = 0; k < 8; k++) {
+                    c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+                }
+                table[n] = c >>> 0;
+            }
+            crc32.table = table;
+        }
+        var crc = 0xffffffff;
+        for (var i = 0; i < bytes.length; i++) {
+            crc = (crc >>> 8) ^ table[(crc ^ bytes[i]) & 0xff];
+        }
+        return ('00000000' + ((crc ^ 0xffffffff) >>> 0).toString(16)).slice(-8).toUpperCase();
+    }
+
+    function $(id) { return document.getElementById(id); }
+
+    var el = {
+        html: document.documentElement,
+        tabController: $('tabController'),
+        tabVoice: $('tabVoice'),
+        tabCtrlStatus: $('tabCtrlStatus'),
+        tabVoiceStatus: $('tabVoiceStatus'),
+        viewController: $('viewController'),
+        viewVoice: $('viewVoice'),
+
+        ctrlChooseBtn: $('ctrlChooseBtn'),
+        ctrlFileInput: $('ctrlFileInput'),
+        ctrlFileInfo: $('ctrlFileInfo'),
+        ctrlSampleBtn: $('ctrlSampleBtn'),
+        ctrlFileMeta: $('ctrlFileMeta'),
+        ctrlMainBtn: $('ctrlMainBtn'),
+        ctrlProgressWrap: $('ctrlProgressWrap'),
+        ctrlPhase: $('ctrlPhase'),
+        ctrlPct: $('ctrlPct'),
+        ctrlBar: $('ctrlBar'),
+        ctrlStatus: $('ctrlStatus'),
+        ctrlBlackBtn: $('ctrlBlackBtn'),
+        ctrlResetBtn: $('ctrlResetBtn'),
+        ctrlDiskBtn: $('ctrlDiskBtn'),
+        ctrlSaveBtn: $('ctrlSaveBtn'),
+        ctrlHelpFeedback: $('ctrlHelpFeedback'),
+
+        voiceModeFirmware: $('voiceModeFirmware'),
+        voiceModeBootloader: $('voiceModeBootloader'),
+        voiceNotice: $('voiceNotice'),
+        voiceGuideTitle: $('voiceGuideTitle'),
+        voiceGuideList: $('voiceGuideList'),
+        voiceStage1: $('voiceStage1'),
+        voiceStage2: $('voiceStage2'),
+        voiceStage3: $('voiceStage3'),
+        voiceConnectBtn: $('voiceConnectBtn'),
+        voiceConnStatus: $('voiceConnStatus'),
+        voiceDeviceInfo: $('voiceDeviceInfo'),
+        voiceBundledPanel: $('voiceBundledPanel'),
+        voiceBundled: $('voiceBundled'),
+        voiceDropzone: $('voiceDropzone'),
+        voiceFileInput: $('voiceFileInput'),
+        voiceFileHint: $('voiceFileHint'),
+        voiceSampleBtn: $('voiceSampleBtn'),
+        voiceFileMeta: $('voiceFileMeta'),
+        voiceFlashBtn: $('voiceFlashBtn'),
+        voiceStatus: $('voiceStatus'),
+        voiceProgressWrap: $('voiceProgressWrap'),
+        voicePhase: $('voicePhase'),
+        voicePct: $('voicePct'),
+        voiceBar: $('voiceBar'),
+        voiceLog: $('voiceLog'),
+
+        pickerModal: $('pickerModal'),
+        pickerTitle: $('pickerTitle'),
+        pickerSub: $('pickerSub'),
+        pickerList: $('pickerList'),
+        pickerCancel: $('pickerCancel'),
+        pickerConnect: $('pickerConnect'),
+
+        demoCtrlFail: $('demoCtrlFail'),
+        demoVoiceFail: $('demoVoiceFail'),
+        demoReset: $('demoReset')
+    };
+
+    var CTRL_MAX = 16 * 1024 * 1024;
+    var VOICE_MAX_FIRMWARE = 7.5 * 1024 * 1024;
+    var BOOT_MAX = 128 * 1024;
+    var VOICE_ADDR_FIRMWARE = 0x90040000;
+    var VOICE_ADDR_BOOTLOADER = 0x08000000;
+
+    var ctrl = {
+        phase: 'idle', // idle | boot | disk | flashing | done | error
+        file: null,
+        progress: 0,
+        phaseKey: null,
+        status: { kind: 'muted', key: 'ctrlNeedFile' }
+    };
+
+    var voice = {
+        mode: 'firmware',
+        phase: 'idle', // idle | connected | flashing | done | error
+        connected: false,
+        address: null,
+        file: null,
+        progress: 0,
+        phaseKey: 'phaseReady',
+        connMsg: null,
+        status: null,
+        log: []
+    };
+
+    var globalBusy = null; // 'controller' | 'voice' | null
+    var ctrlRun = 0;
+    var voiceRun = 0;
+    var logRev = 0;
+    var lastLogSig = '';
+    var lastGuideSig = '';
+    var helpFeedback = null;
+
+    // ---------- 通用 ----------
+
+    function ctrlFileStatus() {
+        var f = ctrl.file;
+        if (!f) return { ok: false };
+        if (f.errorKey) return { ok: false, key: f.errorKey, vars: f.errorVars };
+        if (f.chip && f.chip !== 'RP2350') return { ok: false, key: 'errCtrlChip' };
+        return { ok: true, key: 'fileOk' };
+    }
+
+    function voiceFileStatus() {
+        var f = voice.file;
+        if (!f) return { ok: false };
+        if (f.errorKey) return { ok: false, key: f.errorKey, vars: f.errorVars };
+        return { ok: true, key: 'fileOk' };
+    }
+
+    function voiceExpected() {
+        return voice.mode === 'firmware' ? VOICE_ADDR_FIRMWARE : VOICE_ADDR_BOOTLOADER;
+    }
+
+    function voiceAddressOk() {
+        return voice.connected && voice.address === voiceExpected();
+    }
+
+    function ctrlTabInfo() {
+        switch (ctrl.phase) {
+            case 'boot':
+            case 'disk': return { state: 'restarting', textKey: 'statusBoot' };
+            case 'flashing': return { state: 'flashing', textKey: 'statusFlashing' };
+            case 'done': return { state: 'done', textKey: 'statusDone' };
+            case 'error': return { state: 'error', textKey: 'statusError' };
+            default: return { state: 'idle', textKey: 'statusIdle' };
+        }
+    }
+
+    function voiceTabInfo() {
+        if (voice.phase === 'flashing') return { state: 'flashing', textKey: 'statusFlashing' };
+        if (voice.phase === 'done') return { state: 'done', textKey: 'statusDone' };
+        if (voice.phase === 'error') return { state: 'error', textKey: 'statusError' };
+        if (voice.connected) return { state: 'connected', textKey: 'statusConnected' };
+        return { state: 'idle', textKey: 'statusIdle' };
+    }
+
+    function ctrlMainLabel() {
+        if (ctrl.phase === 'flashing') return 'btnBusy';
+        if (ctrl.phase === 'boot' || ctrl.phase === 'disk' || ctrl.phase === 'error') return 'btnContinueUpdate';
+        return 'btnStartUpdate';
+    }
+
+    function renderTabs() {
+        var cInfo = ctrlTabInfo();
+        var vInfo = voiceTabInfo();
+
+        el.tabController.dataset.state = cInfo.state;
+        el.tabVoice.dataset.state = vInfo.state;
+        el.tabCtrlStatus.textContent = t(cInfo.textKey);
+        el.tabVoiceStatus.textContent = t(vInfo.textKey);
+
+        var ctrlActive = currentView === 'controller';
+        el.tabController.classList.toggle('active', ctrlActive);
+        el.tabVoice.classList.toggle('active', !ctrlActive);
+        el.tabController.setAttribute('aria-selected', ctrlActive ? 'true' : 'false');
+        el.tabVoice.setAttribute('aria-selected', ctrlActive ? 'false' : 'true');
+
+        var lockTitle = globalBusy ? t('tabLocked') : '';
+        el.tabController.disabled = !!globalBusy;
+        el.tabVoice.disabled = !!globalBusy;
+        el.tabController.title = lockTitle;
+        el.tabVoice.title = lockTitle;
+    }
+
+    function setView(view) {
+        if (view !== 'controller' && view !== 'voice') return;
+        if (globalBusy) return;
+        currentView = view;
+        el.viewController.hidden = view !== 'controller';
+        el.viewVoice.hidden = view !== 'voice';
+        renderTabs();
+    }
+
+    // ---------- 控制器视图渲染 ----------
+
+    function renderCtrlFeedback() {
+        if (!helpFeedback) {
+            el.ctrlHelpFeedback.hidden = true;
+            el.ctrlHelpFeedback.textContent = '';
+            return;
+        }
+        el.ctrlHelpFeedback.hidden = false;
+        el.ctrlHelpFeedback.className = 'help-feedback ' + helpFeedback.kind;
+        el.ctrlHelpFeedback.textContent = t(helpFeedback.key);
+    }
+
+    function renderController() {
+        var locked = !!globalBusy;
+        var fs = ctrlFileStatus();
+
+        el.ctrlFileInfo.textContent = ctrl.file ? ctrl.file.name : t('ctrlFileNone');
+        el.ctrlFileInfo.classList.toggle('has-file', !!ctrl.file);
+
+        if (!ctrl.file) {
+            el.ctrlFileMeta.className = 'ctrl-meta';
+            el.ctrlFileMeta.textContent = '';
+        } else if (!fs.ok) {
+            el.ctrlFileMeta.className = 'ctrl-meta err';
+            el.ctrlFileMeta.textContent = t(fs.key, fs.vars);
+        } else {
+            el.ctrlFileMeta.className = 'ctrl-meta ok';
+            el.ctrlFileMeta.textContent = niceSize(ctrl.file.size) + ' · ' + t('fileOk');
+        }
+
+        el.ctrlMainBtn.textContent = t(ctrlMainLabel());
+        var mainDisabled = locked || ctrl.phase === 'flashing' ||
+            ((ctrl.phase === 'idle' || ctrl.phase === 'done') && !fs.ok);
+        el.ctrlMainBtn.disabled = mainDisabled;
+
+        var editsLocked = locked || ctrl.phase === 'flashing';
+        el.ctrlChooseBtn.disabled = editsLocked;
+        el.ctrlFileInput.disabled = editsLocked;
+        el.ctrlSampleBtn.disabled = editsLocked;
+        el.ctrlBlackBtn.disabled = editsLocked;
+        el.ctrlResetBtn.disabled = editsLocked;
+        el.ctrlDiskBtn.disabled = editsLocked;
+        el.ctrlSaveBtn.disabled = editsLocked;
+
+        var showProgress = ctrl.phase === 'flashing' || ctrl.phase === 'done' || ctrl.phase === 'error';
+        el.ctrlProgressWrap.hidden = !showProgress;
+        el.ctrlProgressWrap.dataset.kind = ctrl.phase === 'error' ? 'err' : 'info';
+        var pct = Math.round(ctrl.progress * 100);
+        el.ctrlPhase.textContent = t(ctrl.phaseKey || 'phaseReady');
+        el.ctrlPct.textContent = pct + '%';
+        el.ctrlBar.style.width = pct + '%';
+
+        var st = ctrl.status || { kind: 'muted', key: 'ctrlNeedFile' };
+        el.ctrlStatus.className = 'status-line ' + (st.kind || 'muted');
+        el.ctrlStatus.textContent = t(st.key, st.vars);
+
+        renderCtrlFeedback();
+    }
+
+    // ---------- YOLA Voice 视图渲染 ----------
+
+    function voiceConnInfo() {
+        if (voice.connected) {
+            var expected = voiceExpected();
+            if (voice.address === expected) {
+                return { kind: 'ok', key: 'voiceConnected', vars: { addr: hex8(expected) } };
+            }
+            return {
+                kind: 'warn',
+                key: 'voiceAddrMismatch',
+                vars: {
+                    actual: hex8(voice.address),
+                    expected: hex8(expected),
+                    mode: t(voice.mode === 'firmware' ? 'modeFirmware' : 'modeBootloader')
+                }
+            };
+        }
+        if (voice.connMsg) return voice.connMsg;
+        return { kind: 'muted', key: 'voiceConnIdle' };
+    }
+
+    function voiceStatusInfo() {
+        if (voice.phase === 'flashing') return { kind: 'info', key: 'voiceStatusFlashing' };
+        if (voice.phase === 'done') return { kind: 'ok', key: 'voiceStatusDone' };
+        if (voice.phase === 'error') return voice.status || { kind: 'err', key: 'voiceStatusError' };
+        return { kind: 'muted', key: 'voiceStatusPrompt' };
+    }
+
+    function renderVoiceGuide() {
+        var sig = voice.mode + '|' + lang;
+        if (sig === lastGuideSig) return;
+        lastGuideSig = sig;
+        var list = tList(voice.mode === 'bootloader' ? 'guideBootloader' : 'guideFirmware');
+        el.voiceGuideList.innerHTML = '';
+        list.forEach(function (step) {
+            var li = document.createElement('li');
+            li.textContent = step;
+            el.voiceGuideList.appendChild(li);
+        });
+    }
+
+    function renderVoiceLog() {
+        var sig = logRev + '|' + lang;
+        if (sig === lastLogSig) return;
+        lastLogSig = sig;
+        el.voiceLog.innerHTML = '';
+        if (!voice.log.length) {
+            var p0 = document.createElement('p');
+            p0.className = 'log-empty';
+            p0.textContent = t('logEmpty');
+            el.voiceLog.appendChild(p0);
+            return;
+        }
+        voice.log.forEach(function (item) {
+            var p = document.createElement('p');
+            var ts = document.createElement('span');
+            ts.className = 't';
+            ts.textContent = item.time;
+            p.appendChild(ts);
+            p.appendChild(document.createTextNode(t(item.key, item.vars)));
+            el.voiceLog.appendChild(p);
+        });
+        el.voiceLog.scrollTop = el.voiceLog.scrollHeight;
+    }
+
+    function renderVoiceFileMeta(status) {
+        if (!voice.file) {
+            el.voiceFileMeta.hidden = true;
+            el.voiceFileMeta.innerHTML = '';
+            return;
+        }
+        el.voiceFileMeta.hidden = false;
+        el.voiceFileMeta.className = 'file-meta ' + (status.ok ? 'ok' : 'err');
+        var badge = status.ok ? t('fileOk') : t(status.key, status.vars);
+        var crc = status.ok && voice.file.crc ? '<span class="file-crc">CRC32 <span class="mono">' + escapeHtml(voice.file.crc) + '</span></span>' : '';
+        el.voiceFileMeta.innerHTML =
+            '<span class="file-name">' + escapeHtml(voice.file.name) + '</span>' +
+            '<span class="file-size">' + escapeHtml(niceSize(voice.file.size)) + '</span>' +
+            crc +
+            '<span class="file-badge">' + escapeHtml(badge) + '</span>';
+    }
+
+    function renderVoice() {
+        var locked = !!globalBusy;
+        var editsLocked = locked || voice.phase === 'flashing';
+        var fs = voiceFileStatus();
+
+        el.voiceModeFirmware.classList.toggle('active', voice.mode === 'firmware');
+        el.voiceModeBootloader.classList.toggle('active', voice.mode === 'bootloader');
+        el.voiceModeFirmware.setAttribute('aria-pressed', voice.mode === 'firmware' ? 'true' : 'false');
+        el.voiceModeBootloader.setAttribute('aria-pressed', voice.mode === 'bootloader' ? 'true' : 'false');
+        el.voiceModeFirmware.disabled = editsLocked;
+        el.voiceModeBootloader.disabled = editsLocked;
+
+        el.voiceNotice.hidden = voice.mode !== 'bootloader';
+        el.voiceGuideTitle.textContent = t(voice.mode === 'bootloader' ? 'voiceGuideTitleBootloader' : 'voiceGuideTitleFirmware');
+        el.voiceStage1.classList.toggle('is-done', voice.connected || voice.phase === 'done');
+        el.voiceStage2.classList.toggle('is-done', fs.ok);
+        el.voiceStage3.classList.toggle('is-done', voice.phase === 'done');
+
+        el.voiceConnectBtn.textContent = t(voice.connected ? 'btnDisconnect' : 'btnConnect');
+        el.voiceConnectBtn.disabled = locked || voice.phase === 'flashing';
+
+        var ci = voiceConnInfo();
+        el.voiceConnStatus.className = 'status-line ' + ci.kind;
+        el.voiceConnStatus.textContent = t(ci.key, ci.vars);
+
+        el.voiceDeviceInfo.hidden = !voice.connected;
+        if (voice.connected) {
+            el.voiceDeviceInfo.textContent = [
+                t('voiceDeviceProduct'),
+                t('voiceDeviceVendor'),
+                t('voiceDeviceMem'),
+                t('voiceDeviceAddr', { addr: hex8(voice.address) })
+            ].join('\n');
+        }
+
+        el.voiceBundledPanel.hidden = voice.mode !== 'bootloader';
+        el.voiceBundled.disabled = editsLocked;
+        el.voiceDropzone.disabled = editsLocked;
+        el.voiceFileInput.disabled = editsLocked;
+        el.voiceSampleBtn.disabled = editsLocked;
+        el.voiceFileHint.textContent = t(voice.mode === 'bootloader' ? 'voiceFileHintBootloader' : 'voiceFileHintFirmware');
+        renderVoiceFileMeta(fs);
+
+        el.voiceFlashBtn.textContent = t(voice.phase === 'flashing' ? 'btnBusy' : 'btnFlashVoice');
+        var canFlash = !locked && voice.connected && fs.ok && voiceAddressOk() &&
+            voice.phase !== 'flashing' && voice.phase !== 'done';
+        el.voiceFlashBtn.disabled = !canFlash;
+
+        var vi = voiceStatusInfo();
+        el.voiceStatus.className = 'status-line ' + vi.kind;
+        el.voiceStatus.textContent = t(vi.key, vi.vars);
+
+        var pct = Math.round(voice.progress * 100);
+        el.voiceProgressWrap.dataset.kind = voice.phase === 'error' ? 'err' : 'info';
+        el.voicePhase.textContent = t(voice.phaseKey || 'phaseReady');
+        el.voicePct.textContent = pct + '%';
+        el.voiceBar.style.width = pct + '%';
+
+        renderVoiceGuide();
+        renderVoiceLog();
+    }
+
+    function renderAll() {
+        renderTabs();
+        renderController();
+        renderVoice();
+    }
+
+    // ---------- 设备选择弹窗 ----------
+
+    var pickerState = null;
+    var pickerPrevFocus = null;
+
+    function openPicker(opts) {
+        return new Promise(function (resolve) {
+            pickerState = { resolve: resolve, selected: null };
+            el.pickerTitle.textContent = opts.title;
+            el.pickerSub.textContent = opts.sub;
+            el.pickerList.innerHTML = '';
+
+            opts.devices.forEach(function (dev) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'device-row';
+                btn.setAttribute('role', 'option');
+                btn.setAttribute('aria-selected', 'false');
+
+                var info = document.createElement('span');
+                var nm = document.createElement('span');
+                nm.className = 'd-name';
+                nm.textContent = dev.name;
+                var dt = document.createElement('span');
+                dt.className = 'd-detail';
+                dt.textContent = dev.detail;
+                info.appendChild(nm);
+                info.appendChild(dt);
+
+                var radio = document.createElement('span');
+                radio.className = 'radio';
+                radio.setAttribute('aria-hidden', 'true');
+
+                btn.appendChild(info);
+                btn.appendChild(radio);
+
+                btn.addEventListener('click', function () { selectPickerRow(btn, dev); });
+                btn.addEventListener('dblclick', function () { selectPickerRow(btn, dev); confirmPicker(); });
+                el.pickerList.appendChild(btn);
+            });
+
+            el.pickerConnect.textContent = t(opts.confirmLabel || 'pickerConnect');
+            el.pickerCancel.textContent = t('pickerCancel');
+            el.pickerConnect.disabled = true;
+            pickerPrevFocus = document.activeElement;
+            el.pickerModal.hidden = false;
+            var first = el.pickerList.querySelector('.device-row');
+            if (first) first.focus();
+        });
+    }
+
+    function selectPickerRow(btn, dev) {
+        if (!pickerState) return;
+        pickerState.selected = dev;
+        Array.prototype.forEach.call(el.pickerList.querySelectorAll('.device-row'), function (row) {
+            var sel = row === btn;
+            row.classList.toggle('selected', sel);
+            row.setAttribute('aria-selected', sel ? 'true' : 'false');
+        });
+        el.pickerConnect.disabled = false;
+    }
+
+    function confirmPicker() {
+        if (!pickerState || !pickerState.selected) return;
+        var st = pickerState;
+        pickerState = null;
+        el.pickerModal.hidden = true;
+        if (pickerPrevFocus && pickerPrevFocus.focus) pickerPrevFocus.focus();
+        st.resolve(st.selected);
+    }
+
+    function cancelPicker() {
+        if (!pickerState) return;
+        var st = pickerState;
+        pickerState = null;
+        el.pickerModal.hidden = true;
+        if (pickerPrevFocus && pickerPrevFocus.focus) pickerPrevFocus.focus();
+        st.resolve(null);
+    }
+
+    el.pickerCancel.addEventListener('click', cancelPicker);
+    el.pickerConnect.addEventListener('click', confirmPicker);
+    el.pickerModal.addEventListener('click', function (e) {
+        if (e.target && e.target.getAttribute('data-close')) cancelPicker();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && pickerState) {
+            e.preventDefault();
+            cancelPicker();
+        }
+    });
+
+    // ---------- 顶栏切换 ----------
+
+    el.tabController.addEventListener('click', function () {
+        if (globalBusy) return;
+        setView('controller');
+    });
+    el.tabVoice.addEventListener('click', function () {
+        if (globalBusy) return;
+        setView('voice');
+    });
+
+    // ---------- 控制器流程 ----------
+
+    function setHelpFeedback(key, kind) {
+        helpFeedback = key ? { key: key, kind: kind || '' } : null;
+        renderCtrlFeedback();
+    }
+
+    function progressAnim(which, from, to, ms, run) {
+        return new Promise(function (resolve) {
+            var start = performance.now();
+            function frame(now) {
+                var cur = which === 'ctrl' ? ctrlRun : voiceRun;
+                if (run !== cur) {
+                    resolve(false);
+                    return;
+                }
+                var p = Math.min(1, (now - start) / ms);
+                var obj = which === 'ctrl' ? ctrl : voice;
+                obj.progress = from + (to - from) * p;
+                if (which === 'ctrl') renderController();
+                else renderVoice();
+                if (p < 1) requestAnimationFrame(frame);
+                else resolve(true);
+            }
+            requestAnimationFrame(frame);
+        });
+    }
+
+    async function parseCtrlFile(file) {
+        var info = { name: file.name, size: file.size, chip: null, errorKey: null, errorVars: null, sample: false, raw: file };
+        if (!/\.uf2$/i.test(file.name)) {
+            info.errorKey = 'errCtrlExt';
+            return info;
+        }
+        if (!file.size || file.size % 512 || file.size > CTRL_MAX) {
+            info.errorKey = 'errCtrlSize';
+            return info;
+        }
+        try {
+            var head = new Uint8Array(await file.slice(0, 512).arrayBuffer());
+            var view = new DataView(head.buffer);
+            if (view.getUint32(0, true) !== 0x0a324655 || view.getUint32(508, true) !== 0x0ab16f30) {
+                info.errorKey = 'errCtrlFormat';
+                return info;
+            }
+            var family = view.getUint32(28, true);
+            if (family === 0xe48bff56) info.chip = 'RP2040';
+            else if (family === 0xe48bff59) info.chip = 'RP2350';
+        } catch (e) {
+            info.errorKey = 'errCtrlFormat';
+        }
+        return info;
+    }
+
+    async function ctrlPickBootThenFlash() {
+        var dev = await openPicker({
+            title: t('ctrlBootPickTitle'),
+            sub: t('ctrlBootPickSub'),
+            devices: [{ name: t('pickerDevBootName'), detail: t('pickerDevBootDetail') }]
+        });
+        if (!dev) {
+            ctrl.status = { kind: 'warn', key: 'ctrlCancelled' };
+            renderAll();
+            return;
+        }
+        await runCtrlFlash();
+    }
+
+    async function runCtrlFlash() {
+        var fs = ctrlFileStatus();
+        if (!fs.ok) {
+            ctrl.status = { kind: 'err', key: fs.key, vars: fs.vars };
+            ctrl.phase = 'error';
+            renderAll();
+            return;
+        }
+        var run = ++ctrlRun;
+        globalBusy = 'controller';
+        ctrl.phase = 'flashing';
+        ctrl.progress = 0;
+        ctrl.phaseKey = 'phaseWrite';
+        ctrl.status = { kind: 'info', key: 'ctrlWriting' };
+        helpFeedback = null;
+        renderAll();
+
+        var phases = [
+            { key: 'phaseWrite', from: 0, to: 0.65, ms: 1500 },
+            { key: 'phaseVerify', from: 0.65, to: 0.95, ms: 800 },
+            { key: 'phaseReboot', from: 0.95, to: 1, ms: 350 }
+        ];
+
+        for (var i = 0; i < phases.length; i++) {
+            if (run !== ctrlRun) return;
+            ctrl.phaseKey = phases[i].key;
+            renderAll();
+            var ok = await progressAnim('ctrl', phases[i].from, phases[i].to, phases[i].ms, run);
+            if (!ok || run !== ctrlRun) return;
+        }
+
+        globalBusy = null;
+        ctrl.phase = 'done';
+        ctrl.progress = 1;
+        ctrl.phaseKey = 'phaseDone';
+        ctrl.status = { kind: 'ok', key: 'ctrlDoneUsb' };
+        renderAll();
+    }
+
+    async function ctrlPickDiskThenCopy() {
+        var dev = await openPicker({
+            title: t('ctrlDiskPickTitle'),
+            sub: t('ctrlDiskPickSub'),
+            confirmLabel: 'pickerWrite',
+            devices: [{ name: t('pickerDevDiskName'), detail: t('pickerDevDiskDetail') }]
+        });
+        if (!dev) {
+            ctrl.status = { kind: 'warn', key: 'ctrlDiskCancelled' };
+            renderAll();
+            return;
+        }
+        var run = ++ctrlRun;
+        globalBusy = 'controller';
+        ctrl.phase = 'flashing';
+        ctrl.progress = 0;
+        ctrl.phaseKey = 'phaseCopy';
+        ctrl.status = { kind: 'info', key: 'ctrlWritingDisk' };
+        renderAll();
+        var ok = await progressAnim('ctrl', 0, 1, 1100, run);
+        if (!ok || run !== ctrlRun) return;
+        globalBusy = null;
+        ctrl.phase = 'done';
+        ctrl.progress = 1;
+        ctrl.phaseKey = 'phaseDone';
+        ctrl.status = { kind: 'ok', key: 'ctrlDiskDone' };
+        renderAll();
+    }
+
+    el.ctrlMainBtn.addEventListener('click', async function () {
+        if (globalBusy || ctrl.phase === 'flashing') return;
+
+        if (ctrl.phase === 'boot' || ctrl.phase === 'error') {
+            var fs = ctrlFileStatus();
+            if (!fs.ok) {
+                ctrl.status = { kind: 'err', key: fs.key, vars: fs.vars };
+                renderAll();
+                return;
+            }
+            await ctrlPickBootThenFlash();
+            return;
+        }
+        if (ctrl.phase === 'disk') {
+            var ds = ctrlFileStatus();
+            if (!ds.ok) {
+                ctrl.status = { kind: 'err', key: ds.key, vars: ds.vars };
+                renderAll();
+                return;
+            }
+            await ctrlPickDiskThenCopy();
+            return;
+        }
+
+        // idle / done：从串口授权开始一轮
+        var cs = ctrlFileStatus();
+        if (!cs.ok) {
+            ctrl.status = { kind: 'warn', key: cs.key || 'ctrlNeedFile', vars: cs.vars };
+            renderAll();
+            return;
+        }
+        var dev = await openPicker({
+            title: t('ctrlSerialPickTitle'),
+            sub: t('ctrlSerialPickSub'),
+            devices: [{ name: t('pickerDevSerialName'), detail: t('pickerDevSerialDetail') }]
+        });
+        if (!dev) {
+            ctrl.status = { kind: 'warn', key: 'ctrlCancelled' };
+            renderAll();
+            return;
+        }
+        ctrl.phase = 'boot';
+        ctrl.progress = 0;
+        ctrl.phaseKey = null;
+        ctrl.status = { kind: 'info', key: 'ctrlRestarting' };
+        renderAll();
+    });
+
+    el.ctrlBlackBtn.addEventListener('click', function () {
+        if (globalBusy || ctrl.phase === 'flashing') return;
+        ctrl.phase = 'boot';
+        ctrl.progress = 0;
+        ctrl.phaseKey = null;
+        ctrl.status = { kind: 'info', key: 'ctrlBootDirect' };
+        renderAll();
+    });
+
+    el.ctrlResetBtn.addEventListener('click', function () {
+        if (globalBusy || ctrl.phase === 'flashing') return;
+        ctrlRun++;
+        ctrl.phase = 'idle';
+        ctrl.progress = 0;
+        ctrl.phaseKey = null;
+        var fs = ctrlFileStatus();
+        ctrl.status = fs.ok ? { kind: 'muted', key: 'ctrlReady' } : { kind: 'muted', key: 'ctrlNeedFile' };
+        helpFeedback = null;
+        renderAll();
+    });
+
+    el.ctrlChooseBtn.addEventListener('click', function () {
+        if (globalBusy || ctrl.phase === 'flashing') return;
+        el.ctrlFileInput.click();
+    });
+
+    el.ctrlFileInput.addEventListener('change', async function () {
+        var file = el.ctrlFileInput.files[0];
+        if (!file) return;
+        ctrl.file = await parseCtrlFile(file);
+        var fs = ctrlFileStatus();
+        if (ctrl.phase === 'done' || ctrl.phase === 'error') {
+            ctrl.phase = 'idle';
+            ctrl.progress = 0;
+            ctrl.phaseKey = null;
+            ctrl.status = fs.ok ? { kind: 'muted', key: 'ctrlReady' } : { kind: 'err', key: fs.key, vars: fs.vars };
+        } else if (!fs.ok) {
+            ctrl.status = { kind: 'err', key: fs.key, vars: fs.vars };
+        } else if (ctrl.phase === 'idle' || ctrl.phase === 'done') {
+            ctrl.status = { kind: 'muted', key: 'ctrlReady' };
+        }
+        helpFeedback = null;
+        renderAll();
+    });
+
+    el.ctrlSampleBtn.addEventListener('click', function () {
+        if (globalBusy || ctrl.phase === 'flashing') return;
+        el.ctrlFileInput.value = '';
+        ctrl.file = {
+            name: 'YOLA_v1.1.11.uf2',
+            size: 651264,
+            chip: 'RP2350',
+            errorKey: null,
+            errorVars: null,
+            sample: true,
+            raw: null
+        };
+        if (ctrl.phase === 'done' || ctrl.phase === 'error') {
+            ctrl.phase = 'idle';
+            ctrl.progress = 0;
+            ctrl.phaseKey = null;
+        }
+        ctrl.status = { kind: 'muted', key: 'ctrlReady' };
+        helpFeedback = null;
+        renderAll();
+    });
+
+    function saveCtrlFile() {
+        if (!ctrl.file) {
+            setHelpFeedback('ctrlNeedFile', 'warn');
+            return;
+        }
+        var blob = ctrl.file.raw
+            ? ctrl.file.raw
+            : new Blob(['GMXE prototype sample firmware\n'], { type: 'application/octet-stream' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = ctrl.file.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        setHelpFeedback('ctrlSaved', 'ok');
+    }
+
+    el.ctrlSaveBtn.addEventListener('click', function () {
+        if (globalBusy || ctrl.phase === 'flashing') return;
+        saveCtrlFile();
+    });
+
+    el.ctrlDiskBtn.addEventListener('click', function () {
+        if (globalBusy || ctrl.phase === 'flashing') return;
+        var fs = ctrlFileStatus();
+        if (!ctrl.file) {
+            setHelpFeedback('ctrlNeedFile', 'warn');
+            return;
+        }
+        if (!fs.ok) {
+            setHelpFeedback(fs.key, 'err');
+            return;
+        }
+        helpFeedback = null;
+        ctrl.phase = 'disk';
+        ctrl.progress = 0;
+        ctrl.phaseKey = null;
+        ctrl.status = { kind: 'info', key: 'ctrlDiskPick' };
+        renderAll();
+    });
+
+    // ---------- YOLA Voice 流程 ----------
+
+    function addVoiceLog(key, vars) {
+        var d = new Date();
+        var time = [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (n) {
+            return ('0' + n).slice(-2);
+        }).join(':');
+        voice.log.push({ time: time, key: key, vars: vars || null });
+        if (voice.log.length > 80) voice.log.shift();
+        logRev++;
+    }
+
+    function loadBundledFile(id) {
+        var items = {
+            gxd2s: { name: 'GXD_2s_boot_v1.0.bin', size: 68 * 1024, crc: 'A7D10B6E' },
+            gxdTest: { name: 'GXD_test_boot_v1.0.bin', size: 68 * 1024, crc: '5C8E21D4' }
+        };
+        var item = items[id] || items.gxd2s;
+        voice.file = {
+            name: item.name,
+            size: item.size,
+            crc: item.crc,
+            sample: true,
+            raw: null,
+            errorKey: null,
+            errorVars: null
+        };
+        addVoiceLog('logFile', { name: item.name, size: niceSize(item.size) });
+    }
+
+    function setVoiceMode(mode) {
+        if (mode === voice.mode) return;
+        if (globalBusy || voice.phase === 'flashing') return;
+        voice.mode = mode;
+        voice.file = null;
+        el.voiceFileInput.value = '';
+        voice.connMsg = null;
+        if (voice.phase === 'done' || voice.phase === 'error') {
+            voice.phase = 'idle';
+            voice.connected = false;
+            voice.address = null;
+            voice.progress = 0;
+            voice.phaseKey = 'phaseReady';
+        }
+        if (mode === 'bootloader') loadBundledFile(el.voiceBundled.value);
+        renderAll();
+    }
+
+    function disconnectVoice() {
+        if (globalBusy || voice.phase === 'flashing') return;
+        voiceRun++;
+        voice.phase = 'idle';
+        voice.connected = false;
+        voice.address = null;
+        voice.progress = 0;
+        voice.phaseKey = 'phaseReady';
+        voice.connMsg = { kind: 'muted', key: 'voiceDisconnected' };
+        addVoiceLog('logDisconnected');
+        renderAll();
+    }
+
+    async function parseVoiceFile(file) {
+        var max = voice.mode === 'bootloader' ? BOOT_MAX : VOICE_MAX_FIRMWARE;
+        var info = { name: file.name, size: file.size, crc: '', sample: false, raw: file, errorKey: null, errorVars: null };
+        if (!/\.bin$/i.test(file.name)) {
+            info.errorKey = 'errVoiceExt';
+            return info;
+        }
+        if (!file.size) {
+            info.errorKey = 'errVoiceEmpty';
+            return info;
+        }
+        if (file.size > max) {
+            info.errorKey = 'errVoiceSize';
+            info.errorVars = { size: niceSize(file.size), max: niceSize(max) };
+            return info;
+        }
+        try {
+            var buf = await file.arrayBuffer();
+            info.crc = crc32(new Uint8Array(buf));
+        } catch (e) {
+            info.errorKey = 'errVoiceRead';
+        }
+        return info;
+    }
+
+    el.voiceModeFirmware.addEventListener('click', function () { setVoiceMode('firmware'); });
+    el.voiceModeBootloader.addEventListener('click', function () { setVoiceMode('bootloader'); });
+
+    el.voiceBundled.addEventListener('change', function () {
+        if (voice.mode !== 'bootloader' || globalBusy || voice.phase === 'flashing') {
+            renderAll();
+            return;
+        }
+        el.voiceFileInput.value = '';
+        loadBundledFile(el.voiceBundled.value);
+        renderAll();
+    });
+
+    el.voiceConnectBtn.addEventListener('click', async function () {
+        if (globalBusy || voice.phase === 'flashing') return;
+        if (voice.connected) {
+            disconnectVoice();
+            return;
+        }
+        if (voice.phase === 'done' || voice.phase === 'error') {
+            voiceRun++;
+            voice.phase = 'idle';
+            voice.connected = false;
+            voice.address = null;
+            voice.progress = 0;
+            voice.phaseKey = 'phaseReady';
+            voice.status = null;
+            renderAll();
+        }
+        var dev = await openPicker({
+            title: t('voicePickTitle'),
+            sub: t('voicePickSub'),
+            devices: [{ name: t('pickerDevVoiceName'), detail: t('pickerDevVoiceDetail') }]
+        });
+        if (!dev) {
+            voice.connMsg = { kind: 'warn', key: 'voiceCancelled' };
+            renderAll();
+            return;
+        }
+        voice.connected = true;
+        voice.phase = 'connected';
+        voice.connMsg = null;
+        voice.address = voiceExpected();
+        voice.progress = 0;
+        voice.phaseKey = 'phaseReady';
+        addVoiceLog('logConnected', { name: dev.name, detail: t('pickerDevVoiceDetail') });
+        addVoiceLog('logAddr', { addr: hex8(voice.address) });
+        renderAll();
+    });
+
+    function voicePickFile() {
+        if (globalBusy || voice.phase === 'flashing') return;
+        el.voiceFileInput.click();
+    }
+
+    el.voiceDropzone.addEventListener('click', voicePickFile);
+
+    ['dragenter', 'dragover'].forEach(function (ev) {
+        el.voiceDropzone.addEventListener(ev, function (e) {
+            e.preventDefault();
+            if (!el.voiceDropzone.disabled) el.voiceDropzone.classList.add('drag');
+        });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+        el.voiceDropzone.addEventListener(ev, function (e) {
+            e.preventDefault();
+            el.voiceDropzone.classList.remove('drag');
+        });
+    });
+    el.voiceDropzone.addEventListener('drop', function (e) {
+        if (globalBusy || voice.phase === 'flashing') return;
+        var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) applyVoiceFile(file);
+    });
+
+    async function applyVoiceFile(file) {
+        var info = await parseVoiceFile(file);
+        voice.file = info;
+        if (!info.errorKey) {
+            addVoiceLog('logFile', { name: file.name, size: niceSize(file.size) });
+        }
+        renderAll();
+    }
+
+    el.voiceFileInput.addEventListener('change', function () {
+        var file = el.voiceFileInput.files[0];
+        if (file) applyVoiceFile(file);
+    });
+
+    el.voiceSampleBtn.addEventListener('click', function () {
+        if (globalBusy || voice.phase === 'flashing') return;
+        el.voiceFileInput.value = '';
+        if (voice.mode === 'bootloader') {
+            loadBundledFile(el.voiceBundled.value);
+        } else {
+            voice.file = {
+                name: 'YOLA_Voice_v1.2.0.bin',
+                size: 1887436,
+                crc: '3F2A9C41',
+                sample: true,
+                raw: null,
+                errorKey: null,
+                errorVars: null
+            };
+            addVoiceLog('logFile', { name: voice.file.name, size: niceSize(voice.file.size) });
+        }
+        renderAll();
+    });
+
+    async function flashVoice() {
+        if (globalBusy || voice.phase === 'flashing') return;
+        if (!voice.connected || !voiceFileStatus().ok || !voiceAddressOk()) return;
+        var run = ++voiceRun;
+        globalBusy = 'voice';
+        voice.phase = 'flashing';
+        voice.status = null;
+        voice.progress = 0;
+        voice.phaseKey = 'phaseErase';
+        addVoiceLog('logStart', {
+            file: voice.file.name,
+            size: niceSize(voice.file.size),
+            addr: hex8(voice.address)
+        });
+        renderAll();
+
+        var phases = [
+            { key: 'phaseErase', log: 'logErase', from: 0, to: 0.3, ms: 850 },
+            { key: 'phaseWrite', log: 'logWrite', from: 0.3, to: 0.88, ms: 1600 },
+            { key: 'phaseManifest', log: 'logManifest', from: 0.88, to: 1, ms: 500 }
+        ];
+
+        for (var i = 0; i < phases.length; i++) {
+            if (run !== voiceRun) return;
+            voice.phaseKey = phases[i].key;
+            addVoiceLog(phases[i].log);
+            renderAll();
+            var ok = await progressAnim('voice', phases[i].from, phases[i].to, phases[i].ms, run);
+            if (!ok || run !== voiceRun) return;
+        }
+
+        globalBusy = null;
+        voice.phase = 'done';
+        voice.connected = false;
+        voice.address = null;
+        voice.progress = 1;
+        voice.phaseKey = 'phaseDone';
+        voice.status = null;
+        voice.connMsg = { kind: 'muted', key: 'voiceDisconnected' };
+        addVoiceLog('logDone');
+        renderAll();
+    }
+
+    el.voiceFlashBtn.addEventListener('click', flashVoice);
+
+    // ---------- 演示控制 ----------
+
+    function simulateFailure(which) {
+        if (which === 'controller') {
+            ctrlRun++;
+            if (globalBusy === 'controller') globalBusy = null;
+            ctrl.phase = 'error';
+            ctrl.phaseKey = ctrl.phaseKey || 'phaseWrite';
+            if (ctrl.progress <= 0.05) ctrl.progress = 0.55;
+            ctrl.status = { kind: 'err', key: 'ctrlErrWrite' };
+        } else {
+            voiceRun++;
+            if (globalBusy === 'voice') globalBusy = null;
+            voice.phase = 'error';
+            voice.connected = false;
+            voice.address = null;
+            if (!voice.phaseKey || voice.phaseKey === 'phaseReady') voice.phaseKey = 'phaseWrite';
+            if (voice.progress <= 0.05) voice.progress = 0.45;
+            voice.status = { kind: 'err', key: 'voiceStatusError' };
+            voice.connMsg = { kind: 'warn', key: 'voiceDisconnected' };
+            addVoiceLog('logFail');
+        }
+        renderAll();
+    }
+
+    function resetDemo() {
+        ctrlRun++;
+        voiceRun++;
+        globalBusy = null;
+
+        ctrl.phase = 'idle';
+        ctrl.file = null;
+        ctrl.progress = 0;
+        ctrl.phaseKey = null;
+        ctrl.status = { kind: 'muted', key: 'ctrlNeedFile' };
+        el.ctrlFileInput.value = '';
+
+        voice.phase = 'idle';
+        voice.connected = false;
+        voice.address = null;
+        voice.file = null;
+        voice.progress = 0;
+        voice.phaseKey = 'phaseReady';
+        voice.connMsg = null;
+        voice.status = null;
+        voice.mode = 'firmware';
+        el.voiceFileInput.value = '';
+        el.voiceBundled.value = 'gxd2s';
+        voice.log = [];
+
+        logRev++;
+        lastLogSig = '';
+        lastGuideSig = '';
+        helpFeedback = null;
+
+        el.viewController.hidden = false;
+        el.viewVoice.hidden = true;
+        currentView = 'controller';
+        renderAll();
+    }
+
+    el.demoCtrlFail.addEventListener('click', function () { simulateFailure('controller'); });
+    el.demoVoiceFail.addEventListener('click', function () { simulateFailure('voice'); });
+    el.demoReset.addEventListener('click', resetDemo);
+
+    // ---------- 语言 / 配色 ----------
+
+    function applyLanguage() {
+        el.html.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        document.title = t('docTitle');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (node) {
+            node.textContent = t(node.getAttribute('data-i18n'));
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'), function (node) {
+            node.innerHTML = t(node.getAttribute('data-i18n-html'));
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-title]'), function (node) {
+            node.title = t(node.getAttribute('data-i18n-title'));
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function (btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+        lastGuideSig = '';
+        lastLogSig = '';
+        renderAll();
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function (btn) {
+        btn.addEventListener('click', function () {
+            var next = btn.getAttribute('data-lang');
+            if (next === lang) return;
+            lang = next;
+            applyLanguage();
+        });
+    });
+
+    function setScheme(name) {
+        scheme = name;
+        el.html.dataset.scheme = name;
+        Array.prototype.forEach.call(document.querySelectorAll('.scheme-btn'), function (btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-scheme') === name);
+        });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.scheme-btn'), function (btn) {
+        btn.addEventListener('click', function () {
+            setScheme(btn.getAttribute('data-scheme'));
+        });
+    });
+
+    window.addEventListener('beforeunload', function (e) {
+        if (globalBusy) {
+            e.preventDefault();
+            e.returnValue = '';
+        }
+    });
+
+    setScheme('mono');
+    applyLanguage();
+})();
+</script>
+</body>
+</html>

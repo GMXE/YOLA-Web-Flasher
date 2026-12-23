@@ -50,6 +50,7 @@ dist/                single-file build for HTTPS hosting
 
 ## Credits & license
 
+- Project code: **MIT** — see `LICENSE`.
 - `core/dfu.js` and `core/dfuse.js` are from [devanlai/webdfu](https://github.com/devanlai/webdfu) (ISC — see `core/LICENSE-webdfu.txt`).
 - Bundled bootloader binaries: `GXD_2s_boot_v1.0.bin`, `GXD_test_boot_v1.0.bin`.
 - Firmware is handled entirely in the browser and is never uploaded anywhere.
